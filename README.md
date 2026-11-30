@@ -788,7 +788,7 @@ Founder of PrePilot around Arabic conversion work. Digital Director with a backg
   <table>
     <tr>
       <td align="center" width="25%"><strong>6,705</strong><br /><sub>Commit contributions</sub></td>
-      <td align="center" width="25%"><strong>152 days</strong><br /><sub>Current streak</sub></td>
+      <td align="center" width="25%"><strong>0 days</strong><br /><sub>Current streak</sub></td>
       <td align="center" width="25%"><strong>152 days</strong><br /><sub>Longest streak</sub></td>
       <td align="center" width="25%"><strong>13,132</strong><br /><sub>Contributions this year</sub></td>
     </tr>
@@ -799,7 +799,7 @@ Founder of PrePilot around Arabic conversion work. Digital Director with a backg
       <td align="center" width="50%"><strong>73</strong><br /><sub>Followers</sub></td>
     </tr>
   </table>
-  <p><sub>GitHub snapshot: 29 Nov 2026 UTC · Public counts only · Updated automatically</sub></p>
+  <p><sub>GitHub snapshot: 30 Nov 2026 UTC · Public counts only · Updated automatically</sub></p>
 </div>
 <!-- profile-metrics:end -->
 
