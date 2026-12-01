@@ -796,10 +796,10 @@ Founder of PrePilot around Arabic conversion work. Digital Director with a backg
   <table>
     <tr>
       <td align="center" width="50%"><strong>141</strong><br /><sub>Public repositories</sub></td>
-      <td align="center" width="50%"><strong>73</strong><br /><sub>Followers</sub></td>
+      <td align="center" width="50%"><strong>75</strong><br /><sub>Followers</sub></td>
     </tr>
   </table>
-  <p><sub>GitHub snapshot: 30 Nov 2026 UTC · Public counts only · Updated automatically</sub></p>
+  <p><sub>GitHub snapshot: 01 Dec 2026 UTC · Public counts only · Updated automatically</sub></p>
 </div>
 <!-- profile-metrics:end -->
 
