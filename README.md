@@ -787,19 +787,19 @@ Founder of PrePilot around Arabic conversion work. Digital Director with a backg
 <div align="center">
   <table>
     <tr>
-      <td align="center" width="25%"><strong>7,243</strong><br /><sub>Commit contributions</sub></td>
-      <td align="center" width="25%"><strong>1 days</strong><br /><sub>Current streak</sub></td>
+      <td align="center" width="25%"><strong>7,192</strong><br /><sub>Commit contributions</sub></td>
+      <td align="center" width="25%"><strong>2 days</strong><br /><sub>Current streak</sub></td>
       <td align="center" width="25%"><strong>152 days</strong><br /><sub>Longest streak</sub></td>
-      <td align="center" width="25%"><strong>14,061</strong><br /><sub>Contributions this year</sub></td>
+      <td align="center" width="25%"><strong>14,096</strong><br /><sub>Contributions this year</sub></td>
     </tr>
   </table>
   <table>
     <tr>
-      <td align="center" width="50%"><strong>144</strong><br /><sub>Public repositories</sub></td>
+      <td align="center" width="50%"><strong>142</strong><br /><sub>Public repositories</sub></td>
       <td align="center" width="50%"><strong>85</strong><br /><sub>Followers</sub></td>
     </tr>
   </table>
-  <p><sub>GitHub snapshot: 15 Dec 2026 UTC · Public counts only · Updated automatically</sub></p>
+  <p><sub>GitHub snapshot: 16 Dec 2026 UTC · Public counts only · Updated automatically</sub></p>
 </div>
 <!-- profile-metrics:end -->
 
