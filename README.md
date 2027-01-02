@@ -681,20 +681,20 @@ Founder of PrePilot around Arabic conversion work. Digital Director with a backg
   <p><sub>I keep a tab on what agent-assisted building costs, because the bill is part of the engineering decision.</sub></p>
   <table>
     <tr>
-      <td width="25%" align="center"><strong>18,777,779</strong><br /><sub>Lines added</sub></td>
-      <td width="25%" align="center"><strong>3,157,533</strong><br /><sub>Lines deleted</sub></td>
-      <td width="25%" align="center"><strong>21,935,312</strong><br /><sub>Lines changed</sub></td>
-      <td width="25%" align="center"><strong>701,929,984</strong><br /><sub>Estimated tokens</sub></td>
+      <td width="25%" align="center"><strong>18,777,861</strong><br /><sub>Lines added</sub></td>
+      <td width="25%" align="center"><strong>3,157,567</strong><br /><sub>Lines deleted</sub></td>
+      <td width="25%" align="center"><strong>21,935,428</strong><br /><sub>Lines changed</sub></td>
+      <td width="25%" align="center"><strong>701,933,696</strong><br /><sub>Estimated tokens</sub></td>
     </tr>
   </table>
   <table>
     <tr>
-      <td align="center"><strong>GPT-5.6 Sol</strong><br />$7,896.71<br /><sub>$5.00/M input · $30.00/M output</sub></td>
-      <td align="center"><strong>Claude Fable 5</strong><br />$14,038.60<br /><sub>$10.00/M input · $50.00/M output</sub></td>
+      <td align="center"><strong>GPT-5.6 Sol</strong><br />$7,896.75<br /><sub>$5.00/M input · $30.00/M output</sub></td>
+      <td align="center"><strong>Claude Fable 5</strong><br />$14,038.67<br /><sub>$10.00/M input · $50.00/M output</sub></td>
     </tr>
   </table>
-  <p align="center"><strong>Estimate model:</strong> 10,119 commits scanned · 1,566 merges excluded · 526,447,488 input + 175,482,496 output tokens · 8 tokens per changed line · 4x session factor · estimate, not an invoice; GitHub-indexed authored commits, not every push event</p>
-  <p align="center"><sub>Line scan: 2027-01-02T10:33:55.425Z · Rates reviewed: 2027-01-02 · Standard uncached API list-rate scenarios, excluding subscriptions, long-context premiums, caching, tools and taxes</sub></p>
+  <p align="center"><strong>Estimate model:</strong> 10,120 commits scanned · 1,566 merges excluded · 526,450,272 input + 175,483,424 output tokens · 8 tokens per changed line · 4x session factor · estimate, not an invoice; GitHub-indexed authored commits, not every push event</p>
+  <p align="center"><sub>Line scan: 2027-01-02T11:46:01.661Z · Rates reviewed: 2027-01-02 · Standard uncached API list-rate scenarios, excluding subscriptions, long-context premiums, caching, tools and taxes</sub></p>
 </details>
 <!-- pushonomics:end -->
 

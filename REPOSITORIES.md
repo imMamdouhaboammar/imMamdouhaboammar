@@ -1118,6 +1118,6 @@
 - Curated entries: 155; 152 owned-account entries, 3 external entries; 88 currently verified public entries, 67 historical entries; 10 categories.
 - Active-focus count: 19 selected public, non-archived repositories; not evidence of ongoing daily development.
 - Activity snapshot: 2027-01-02T11:45:52.121Z (UTC); 7,879 commit contributions, current streak 19 days, longest streak 152 days, 105 contributions in that snapshot's calendar year.
-- Last completed line scan: 2027-01-02T10:33:55.425Z; 18,777,779 added, 3,157,533 deleted, 21,935,312 changed lines; 10,119 non-merge commits scanned, 1,566 merges excluded.
-- Illustrative tokens: 701,929,984 (526,447,488 input + 175,482,496 output); 8 tokens/changed line × 4 session factor. Not measured usage or actual spending. Commit search covers GitHub-indexed matching authored commits, not every push event.
-- API rate scenarios (reviewed 2027-01-02): GPT-5.6 Sol $7896.71 ($5/M input, $30/M output); Claude Fable 5 $14038.60 ($10/M input, $50/M output).
+- Last completed line scan: 2027-01-02T11:46:01.661Z; 18,777,861 added, 3,157,567 deleted, 21,935,428 changed lines; 10,120 non-merge commits scanned, 1,566 merges excluded.
+- Illustrative tokens: 701,933,696 (526,450,272 input + 175,483,424 output); 8 tokens/changed line × 4 session factor. Not measured usage or actual spending. Commit search covers GitHub-indexed matching authored commits, not every push event.
+- API rate scenarios (reviewed 2027-01-02): GPT-5.6 Sol $7896.75 ($5/M input, $30/M output); Claude Fable 5 $14038.67 ($10/M input, $50/M output).
