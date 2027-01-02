@@ -7,6 +7,9 @@ on:
     paths:
       - "readme-system/lib/**"
       - "readme-system/update-profile.mjs"
+      - "readme-system/publish-profile.sh"
+      - "readme-system/focus.json"
+      - "readme-system/model-pricing.json"
       - ".github/workflows/update-profile-metrics.yml"
   schedule:
     - cron: "23 3 * * *"
@@ -22,18 +25,23 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Build activity and Pushonomics metrics
+      - name: Verify profile generator before refreshing
+        run: |
+          node --test readme-system/test/*.test.mjs
+          node readme-system/update-profile.mjs --check
+
+      - name: Refresh verified activity and public catalog
         env:
           PROFILE_METRICS_TOKEN: ${{ secrets.PROFILE_METRICS_TOKEN }}
           PROFILE_USERNAME: imMamdouhaboammar
@@ -42,29 +50,19 @@ jobs:
             echo "::error::Add the PROFILE_METRICS_TOKEN repository secret before running this workflow."
             exit 1
           fi
-          node readme-system/update-profile.mjs
+          node readme-system/update-profile.mjs --activity-only
+          node readme-system/update-profile.mjs --check
+          node readme-system/check-profile-links.mjs
+          node portfolio/build.mjs
+          bash readme-system/publish-profile.sh "docs: refresh verified activity and public catalog"
 
-      - name: Commit changed profile data
-        shell: bash
+      - name: Refresh Pushonomics using completed line-scan evidence
+        env:
+          PROFILE_METRICS_TOKEN: ${{ secrets.PROFILE_METRICS_TOKEN }}
+          PROFILE_USERNAME: imMamdouhaboammar
         run: |
-          if git diff --quiet -- README.md readme-system/generated/push-lines.json; then
-            echo "Profile metrics and Pushonomics are already current."
-            exit 0
-          fi
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md readme-system/generated/push-lines.json
-          git commit -m "docs: refresh profile activity and pushonomics"
-
-          for attempt in 1 2 3; do
-            git fetch origin main
-            git rebase origin/main
-            if git push origin HEAD:main; then
-              exit 0
-            fi
-            sleep $((attempt * 3))
-          done
-
-          echo "::error::Could not publish profile metrics after three attempts."
-          exit 1
+          node readme-system/update-profile.mjs --push-only
+          node readme-system/update-profile.mjs --check
+          node readme-system/check-profile-links.mjs
+          node portfolio/build.mjs
+          bash readme-system/publish-profile.sh "docs: refresh completed Pushonomics scan"

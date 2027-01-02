@@ -16,6 +16,10 @@ on:
       - 'robots.txt'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Update profile metrics"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read
@@ -28,6 +32,9 @@ concurrency:
 
 jobs:
   deploy:
+    # On a failed line scan, the earlier checked activity commit may still be valid.
+    # Deploy only the current committed main tree, never artifacts from a failed run.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -35,6 +42,8 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -43,6 +52,8 @@ jobs:
 
       - name: Verify the committed portfolio HTML matches its source
         run: |
+          node readme-system/update-profile.mjs --check
+          node readme-system/check-profile-links.mjs
           node portfolio/build.mjs
           git diff --exit-code -- portfolio/index.html portfolio/ar/index.html \
             || { echo "::error::portfolio HTML is stale. Run 'node portfolio/build.mjs' and commit the result."; exit 1; }

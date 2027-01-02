@@ -15,14 +15,16 @@ let monthCursor=Number(selected.slice(0,4))*12+Number(selected.slice(5,7))-1;
 let filter="ALL";
 let storageAvailable=true;
 const empty=()=>({version:1,checked:{},notes:{},evidence:{},gates:{}});
-const validEvidence=value=>{if(typeof value!=="string"||value.length>1200)return false;try{const u=new URL(value);return u.protocol==="https:"&&!u.username&&!u.password;}catch{return false;}};
+const isJsonString=value=>Object.prototype.toString.call(value)==="[object String]";
+const isJsonRecord=value=>value!==null&&value!==undefined&&Object.getPrototypeOf(value)===Object.prototype;
+const validEvidence=value=>{if(!isJsonString(value)||value.length>1200)return false;try{const u=new URL(value);return u.protocol==="https:"&&!u.username&&!u.password;}catch{return false;}};
 function clean(raw){
- if(!raw||raw.version!==1||typeof raw!=="object"||Array.isArray(raw))throw Error("Unsupported progress format");
+ if(!isJsonRecord(raw)||raw.version!==1)throw Error("Unsupported progress format");
  const safe=empty();
- for(const [k,v] of Object.entries(raw.checked||{}))if(sessionIds.has(k)&&v===true)safe.checked[k]=true;
- for(const [k,v] of Object.entries(raw.gates||{}))if(gateIds.has(k)&&v===true)safe.gates[k]=true;
- for(const [k,v] of Object.entries(raw.notes||{}))if(isInRange(k)&&typeof v==="string")safe.notes[k]=v.slice(0,2000);
- for(const [k,v] of Object.entries(raw.evidence||{}))if(sessionIds.has(k)&&validEvidence(v))safe.evidence[k]=v;
+ for(const [k,v] of Object.entries(isJsonRecord(raw.checked)?raw.checked:{}))if(sessionIds.has(k)&&v===true)safe.checked[k]=true;
+ for(const [k,v] of Object.entries(isJsonRecord(raw.gates)?raw.gates:{}))if(gateIds.has(k)&&v===true)safe.gates[k]=true;
+ for(const [k,v] of Object.entries(isJsonRecord(raw.notes)?raw.notes:{}))if(isInRange(k)&&isJsonString(v))safe.notes[k]=v.slice(0,2000);
+ for(const [k,v] of Object.entries(isJsonRecord(raw.evidence)?raw.evidence:{}))if(sessionIds.has(k)&&validEvidence(v))safe.evidence[k]=v;
  return safe;
 }
 function load(){

@@ -68,10 +68,13 @@ const BANNED_WORDS = [
 // Keys whose values are identifiers, not prose.
 const SKIP_KEYS = new Set(['url', 'href', 'image', 'avatar', 'email', 'whatsapp', 'platform', 'handle', 'archetype', 'brand', 'style', 'palette', 'icon', 'countryCode', 'ogImage', 'orgUrl', 'schemaType', 'updated', 'start', 'end', 'year']);
 
+// The decoded profile contains JSON values; distinguish strings, arrays and plain records before descent.
+const isString=value=>Object.prototype.toString.call(value)==='[object String]';
+const isRecord=value=>value!==null&&value!==undefined&&Object.getPrototypeOf(value)===Object.prototype;
 function walk(node, path, fn) {
-  if (typeof node === 'string') return fn(node, path);
+  if (isString(node)) return fn(node, path);
   if (Array.isArray(node)) return node.forEach((v, i) => walk(v, `${path}[${i}]`, fn));
-  if (node && typeof node === 'object') {
+  if (isRecord(node)) {
     for (const [k, v] of Object.entries(node)) if (!SKIP_KEYS.has(k)) walk(v, path ? `${path}.${k}` : k, fn);
   }
 }
@@ -89,7 +92,7 @@ walk(P, '', (text, path) => {
 
 const person = P.person || {};
 const locales = P.locales?.length ? P.locales : ['en'];
-const tx = (v, c) => (v == null ? '' : typeof v === 'object' && !Array.isArray(v) ? (v[c] ?? '') : v);
+const tx = (v, c) => (v == null ? '' : isRecord(v) ? (v[c] ?? '') : v);
 
 for (const c of locales) {
   if (!tx(person.name, c)) err(`profile: person.name missing for locale "${c}"`);
@@ -102,7 +105,7 @@ const publicEmail = person.email && person.showEmail !== false;
 if (!publicEmail && !person.whatsapp && !(P.socials || []).length) err('profile: no public contact route (a shown email, WhatsApp or one social profile). A hidden email does not count.');
 if (!person.avatar) warn('profile: no avatar, a monogram is used');
 if (!P.site?.url) warn('seo: site.url empty, so no canonical, hreflang, og:url or sitemap');
-else if (!/^https:\/\//.test(P.site.url)) err('seo: site.url must be an absolute https:// address');
+else if (!P.site.url.startsWith('https://')) err('seo: site.url must be an absolute https:// address');
 for (const s of P.stats || []) if (!s.source) err(`profile: stat "${s.value}" has no source. Numbers on the page need a source the person can point to.`);
 for (const s of P.socials || []) {
   const v = s.url || s.handle || '';

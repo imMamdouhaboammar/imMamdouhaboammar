@@ -1,6 +1,7 @@
 {
-  "version": 1,
-  "updatedAt": "2026-10-11T10:07:12.299Z",
+  "version": 2,
+  "username": "imMamdouhaboammar",
+  "updatedAt": "2027-01-02T06:16:43.774Z",
   "years": {
     "2019": {
       "year": 2019,
@@ -8,7 +9,8 @@
       "deletions": 0,
       "commits": 0,
       "mergesExcluded": 0,
-      "complete": true
+      "complete": true,
+      "scannedThrough": "2027-01-02T06:16:43.774Z"
     },
     "2020": {
       "year": 2020,
@@ -16,7 +18,8 @@
       "deletions": 0,
       "commits": 0,
       "mergesExcluded": 0,
-      "complete": true
+      "complete": true,
+      "scannedThrough": "2027-01-02T06:16:43.774Z"
     },
     "2021": {
       "year": 2021,
@@ -24,7 +27,8 @@
       "deletions": 0,
       "commits": 0,
       "mergesExcluded": 0,
-      "complete": true
+      "complete": true,
+      "scannedThrough": "2027-01-02T06:16:43.774Z"
     },
     "2022": {
       "year": 2022,
@@ -32,7 +36,8 @@
       "deletions": 0,
       "commits": 0,
       "mergesExcluded": 0,
-      "complete": true
+      "complete": true,
+      "scannedThrough": "2027-01-02T06:16:43.774Z"
     },
     "2023": {
       "year": 2023,
@@ -40,7 +45,8 @@
       "deletions": 0,
       "commits": 0,
       "mergesExcluded": 0,
-      "complete": true
+      "complete": true,
+      "scannedThrough": "2027-01-02T06:16:43.774Z"
     },
     "2024": {
       "year": 2024,
@@ -48,7 +54,8 @@
       "deletions": 0,
       "commits": 0,
       "mergesExcluded": 0,
-      "complete": true
+      "complete": true,
+      "scannedThrough": "2027-01-02T06:16:43.774Z"
     },
     "2025": {
       "year": 2025,
@@ -56,15 +63,26 @@
       "deletions": 4528,
       "commits": 32,
       "mergesExcluded": 0,
-      "complete": true
+      "complete": true,
+      "scannedThrough": "2027-01-02T06:16:43.774Z"
     },
     "2026": {
       "year": 2026,
-      "additions": 14023034,
-      "deletions": 2184112,
-      "commits": 7210,
-      "mergesExcluded": 379,
-      "complete": false
+      "additions": 18606085,
+      "deletions": 3148886,
+      "commits": 10068,
+      "mergesExcluded": 1530,
+      "complete": true,
+      "scannedThrough": "2027-01-02T06:16:43.774Z"
+    },
+    "2027": {
+      "year": 2027,
+      "additions": 58473,
+      "deletions": 560,
+      "commits": 18,
+      "mergesExcluded": 32,
+      "complete": false,
+      "scannedThrough": "2027-01-02T06:16:43.774Z"
     }
   }
 }
