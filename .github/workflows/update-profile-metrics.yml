@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - audit/profile-metrics-20270102
     paths:
       - "readme-system/lib/**"
       - "readme-system/update-profile.mjs"
