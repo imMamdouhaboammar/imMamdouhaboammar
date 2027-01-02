@@ -696,8 +696,8 @@ Founder of PrePilot around Arabic conversion work. Digital Director with a backg
       <td align="center"><strong>Claude Fable 5</strong><br />$14,032.89<br /><sub>$10.00/M input · $50.00/M output</sub></td>
     </tr>
   </table>
-  <p align="center"><strong>Estimate model:</strong> 10,118 commits scanned · 1,562 merges excluded · 526,233,192 input + 175,411,064 output tokens · 8 tokens per changed line · 4x session factor · estimate, not an invoice; GitHub-indexed authored commits, not every push event</p>
-  <p align="center"><sub>Line scan: 2027-01-02T06:16:43.774Z · Rates reviewed: 2027-01-02 · Standard uncached API list-rate scenarios, excluding subscriptions, long-context premiums, caching, tools and taxes</sub></p>
+  <p align="center"><strong>Estimate model:</strong> 10,118 commits scanned · 1,564 merges excluded · 526,233,192 input + 175,411,064 output tokens · 8 tokens per changed line · 4x session factor · estimate, not an invoice; GitHub-indexed authored commits, not every push event</p>
+  <p align="center"><sub>Line scan: 2027-01-02T06:38:50.021Z · Rates reviewed: 2027-01-02 · Standard uncached API list-rate scenarios, excluding subscriptions, long-context premiums, caching, tools and taxes</sub></p>
 </details>
 <!-- pushonomics:end -->
 
