@@ -1,33 +1,54 @@
 const API_ROOT = 'https://api.github.com';
 
+// https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api
+export function rateLimitDelay({status,headers,message,attempt,now=Date.now()}) {
+  if (![403,429].includes(status)) return null;
+  const retryAfter=headers.get('retry-after');
+  if (retryAfter !== null && Number.isFinite(Number(retryAfter)) && Number(retryAfter) >= 0) return Math.max(1000,Number(retryAfter)*1000);
+  if (headers.get('x-ratelimit-remaining') === '0') {
+    const reset=Number(headers.get('x-ratelimit-reset'));
+    if (Number.isFinite(reset) && reset*1000 > now) return reset*1000-now+1000;
+    return 60_000;
+  }
+  if (status===429 || /rate limit|abuse detection/i.test(message)) return 60_000 * 2**attempt;
+  return null;
+}
+
 export async function githubRequest(path, {
   token,
   method = 'GET',
   body,
   accept = 'application/vnd.github+json',
   logLabel,
+  fetcher = fetch,
+  sleep = delay=>new Promise(resolve=>setTimeout(resolve,delay)),
 } = {}) {
   const url = new URL(path, API_ROOT);
   if (url.origin !== API_ROOT) throw new Error('GitHub API request must stay on api.github.com.');
-  const headers = {
-    accept,
-    'x-github-api-version': '2022-11-28',
-    'user-agent': 'mamdouh-readme-intelligence',
-  };
+  const headers = {accept,'x-github-api-version':'2022-11-28','user-agent':'mamdouh-readme-intelligence'};
   if (token) headers.authorization = `Bearer ${token}`;
   if (body) headers['content-type'] = 'application/json';
-  const fetchOptions = { method, headers, signal: AbortSignal.timeout(60_000) };
-  if (body) fetchOptions.body = JSON.stringify(body);
-  const response = await fetch(url, fetchOptions);
-
-  if (!response.ok) {
-    const safeTarget = logLabel || (path.startsWith('http') ? 'GitHub resource' : path);
-    const detail = logLabel ? '' : `: ${(await response.text()).slice(0, 180)}`;
-    const error = new Error(`GitHub API ${method} ${safeTarget} failed with HTTP ${response.status}${detail}`);
-    error.status = response.status;
+  const safeTarget = logLabel || (path.startsWith('http') ? 'GitHub resource' : path);
+  for (let attempt=0;attempt<=2;attempt+=1) {
+    const options={method,headers,signal:AbortSignal.timeout(60_000)};
+    if (body) options.body=JSON.stringify(body);
+    const response=await fetcher(url,options);
+    if (response.ok) return response.json();
+    const raw=await response.text();
+    let message='';
+    try {message=String(JSON.parse(raw).message ?? '');} catch { /* Non-JSON errors stay opaque. */ }
+    const delay=rateLimitDelay({status:response.status,headers:response.headers,message,attempt});
+    if (delay!==null && attempt<2 && delay<=300_000) {
+      console.warn(`GitHub rate-limited ${safeTarget}; waiting ${Math.ceil(delay/1000)} seconds before bounded retry ${attempt+1}/2.`);
+      await sleep(delay);
+      continue;
+    }
+    const reason=delay!==null?' (rate-limit wait exhausted or exceeds 5 minutes)':'';
+    const error=new Error(`GitHub API ${method} ${safeTarget} failed with HTTP ${response.status}${reason}`);
+    error.status=response.status;
     throw error;
   }
-  return response.json();
+  throw new Error('GitHub API retry budget exhausted.');
 }
 
 function asDate(value) {

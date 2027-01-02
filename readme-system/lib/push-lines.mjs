@@ -2,7 +2,7 @@ import { githubRequest } from './github.mjs';
 
 const MAX_SEARCH_RESULTS = 1000;
 const SEARCH_PAGE_SIZE = 100;
-const SEARCH_INTERVAL_MS = 2200;
+const SEARCH_INTERVAL_MS = 4000;
 const GRAPHQL_BATCH_SIZE = 100;
 
 let lastSearchRequestAt = 0;
@@ -142,6 +142,7 @@ async function scanYear({ username, token, year, now }) {
     commits: countedCommits,
     mergesExcluded,
     complete: year < now.getUTCFullYear(),
+    scannedThrough: now.toISOString(),
   };
 }
 
@@ -162,7 +163,7 @@ export async function collectPushedLineWindows({
 
   for (let year = firstYear; year <= lastYear; year += 1) {
     const cached = cache?.years?.[String(year)];
-    if (cache.version === 2 && cache.username === username && year < lastYear && cached?.complete && cached.year === year && [cached.additions,cached.deletions,cached.commits,cached.mergesExcluded].every(value=>Number.isSafeInteger(value) && value >= 0)) {
+    if (cache.version === 2 && cache.username === username && year < lastYear && cached?.complete && cached.year === year && Number.isFinite(Date.parse(cached.scannedThrough)) && now.getTime()-Date.parse(cached.scannedThrough)>=0 && now.getTime()-Date.parse(cached.scannedThrough)<=30*86_400_000 && [cached.additions,cached.deletions,cached.commits,cached.mergesExcluded].every(value=>Number.isSafeInteger(value) && value >= 0)) {
       windows.push({ ...cached, year });
       continue;
     }

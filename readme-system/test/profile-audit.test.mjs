@@ -47,3 +47,21 @@ test('render snapshots distinguish public, activity, and historic line scan', ()
   assert.match(push,/2026-10-11T10:07:12.299Z/);
   assert.doesNotMatch(push,/Ultra/);
 });
+
+test('GitHub API backs off only for confirmed rate limits and never retries ordinary permission errors', async () => {
+  const {githubRequest,rateLimitDelay}=await import('../lib/github.mjs');
+  assert.equal(rateLimitDelay({status:403,headers:new Headers(),message:'Resource not accessible by integration',attempt:0,now:1000}),null);
+  assert.equal(rateLimitDelay({status:403,headers:new Headers({'x-ratelimit-remaining':'0','x-ratelimit-reset':'6'}),message:'',attempt:0,now:1000}),6000);
+  assert.equal(rateLimitDelay({status:429,headers:new Headers({'retry-after':'7'}),message:'',attempt:0,now:1000}),7000);
+  assert.equal(rateLimitDelay({status:403,headers:new Headers(),message:'You have exceeded a secondary rate limit.',attempt:1,now:1000}),120000);
+  let calls=0; const sleeps=[];
+  const result=await githubRequest('/search/commits',{token:'fixture',logLabel:'test search',
+    fetcher:async()=>{
+      calls++;
+      return calls===1?new Response(JSON.stringify({message:'API rate limit exceeded'}),{status:403,headers:{'retry-after':'1'}}):new Response(JSON.stringify({items:[]}),{status:200});
+    },
+    sleep:async delay=>sleeps.push(delay),
+  });
+  assert.deepEqual(result,{items:[]});assert.equal(calls,2);assert.deepEqual(sleeps,[1000]);
+  await assert.rejects(githubRequest('/search/commits',{logLabel:'test search',fetcher:async()=>new Response(JSON.stringify({message:'Forbidden'}),{status:403}),sleep:async()=>assert.fail('Unexpected retry')}),/HTTP 403/);
+});

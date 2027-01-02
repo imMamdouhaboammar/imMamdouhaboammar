@@ -70,7 +70,7 @@ PROFILE_METRICS_TOKEN="$(gh auth token)" node readme-system/update-profile.mjs
 node portfolio/build.mjs
 ```
 
-Do not run the full mode with a different account or a token that cannot see the intended private contribution history. The authenticated scan publishes only numeric aggregates; GitHub indexing and token visibility limit coverage. Search uses author and committer-date; incomplete ranges split down to whole seconds. A partial response or invalid commit statistic fails the run before output is written. The v1 cache is not reused as a completed historical year after the migration to v2. No old cache is labeled as a current scan.
+Do not run the full mode with a different account or a token that cannot see the intended private contribution history. The authenticated scan publishes only numeric aggregates; GitHub indexing and token visibility limit coverage. Search uses author and committer-date; incomplete ranges split down to whole seconds. A partial response or invalid commit statistic fails the run before output is written. Retry only confirmed rate limits, honor GitHub reset/Retry-After, and use a bounded wait budget. Completed historical years are cached for up to 30 days; the current year is always scanned. The v1 cache is not reused as a completed historical year after the migration to v2. No old cache is labeled as a current scan.
 
 Canonical inputs:
 
