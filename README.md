@@ -17,7 +17,7 @@ I am not training to become a Software Engineer. I want to understand enough eng
 
 155 curated entries · 19 selected non-archived projects · 143 owned public repositories
 
-<sub>Public snapshot: 2027-01-02T06:16:35.607Z</sub>
+<sub>Public snapshot: 2027-01-02T06:38:41.789Z</sub>
 <!-- profile-hero:end -->
 
 <p><img src="998630e3-6b03-458f-a255-003cc4fcf38a.png" alt="Mamdouh Aboammar pixel art banner" width="720"></p>
@@ -250,7 +250,7 @@ Selected projects, not a claim that all are under daily development. Stars, lang
 | Repository | What it does | GitHub metadata |
 |---|---|---|
 | [Fable · WhatsApp Agent](https://github.com/imMamdouhaboammar/whatsapp-agent) | Self-hosted WhatsApp copilot and CRM with per-chat automation and review. | Not archived · TypeScript · ★ 3 · 2027-01-02 |
-| [FunnelScript](https://github.com/funnelscript/funnelscript) | Declarative marketing simulation language, deterministic discrete-event runtime and operations-research solver. | Not archived · Python · ★ 1 · 2027-01-01 |
+| [FunnelScript](https://github.com/funnelscript/funnelscript) | Declarative marketing simulation language, deterministic discrete-event runtime and operations-research solver. | Not archived · Python · ★ 1 · 2027-01-02 |
 | [Marketing Council Pack](https://github.com/imMamdouhaboammar/marketing-council-pack) | Specialist marketing skills and evidence-aware strategy decisions. | Not archived · Python · ★ 15 · 2026-09-04 |
 | [Rafiq Bot](https://github.com/imMamdouhaboammar/Rafiq-Bot) | Multimodal AI companion for Egyptian Arabic. | Not archived · TypeScript · ★ 1 · 2026-10-13 |
 
@@ -657,10 +657,10 @@ Founder of PrePilot around Arabic conversion work. Digital Director with a backg
 <div align="center">
   <table>
     <tr>
-      <td align="center" width="25%"><strong>7,873</strong><br /><sub>Commit contributions</sub></td>
+      <td align="center" width="25%"><strong>7,876</strong><br /><sub>Commit contributions</sub></td>
       <td align="center" width="25%"><strong>19 days</strong><br /><sub>Current streak</sub></td>
       <td align="center" width="25%"><strong>152 days</strong><br /><sub>Longest streak</sub></td>
-      <td align="center" width="25%"><strong>97</strong><br /><sub>Contributions this year</sub></td>
+      <td align="center" width="25%"><strong>101</strong><br /><sub>Contributions this year</sub></td>
     </tr>
   </table>
   <table>
@@ -669,7 +669,7 @@ Founder of PrePilot around Arabic conversion work. Digital Director with a backg
       <td align="center" width="50%"><strong>86</strong><br /><sub>Followers</sub></td>
     </tr>
   </table>
-  <p><sub>Activity snapshot: 02 Jan 2027 UTC (2027-01-02T06:16:35.607Z) · Public counts snapshot: 2027-01-02T06:16:35.607Z · Contribution metrics reflect token-visible history</sub></p>
+  <p><sub>Activity snapshot: 02 Jan 2027 UTC (2027-01-02T06:38:41.789Z) · Public counts snapshot: 2027-01-02T06:38:41.789Z · Contribution metrics reflect token-visible history</sub></p>
 </div>
 <!-- profile-metrics:end -->
 

@@ -28,7 +28,7 @@ Product research and PRDs, technical documentation, issue discovery and bounded 
 - [LinkedIn Animated Infographics](https://github.com/imMamdouhaboammar/linkedin-animated-infographics) · Creative, Motion & Visual Systems: Deterministic looping infographic GIFs with Arabic and RTL support. (GitHub: Python, 20 stars, last push 2026-12-07)
 - [Designly](https://github.com/imMamdouhaboammar/designly) · Creative, Motion & Visual Systems: Art direction and AI image and video workflows. (GitHub: HTML, 10 stars, last push 2026-10-23)
 - [Fable · WhatsApp Agent](https://github.com/imMamdouhaboammar/whatsapp-agent) · Marketing Systems, Agents & Conversational AI: Self-hosted WhatsApp copilot and CRM with per-chat automation and review. (GitHub: TypeScript, 3 stars, last push 2027-01-02)
-- [FunnelScript](https://github.com/funnelscript/funnelscript) · Marketing Systems, Agents & Conversational AI: Declarative marketing simulation language, deterministic discrete-event runtime and operations-research solver. (GitHub: Python, 1 stars, last push 2027-01-01)
+- [FunnelScript](https://github.com/funnelscript/funnelscript) · Marketing Systems, Agents & Conversational AI: Declarative marketing simulation language, deterministic discrete-event runtime and operations-research solver. (GitHub: Python, 1 stars, last push 2027-01-02)
 - [Marketing Council Pack](https://github.com/imMamdouhaboammar/marketing-council-pack) · Marketing Systems, Agents & Conversational AI: Specialist marketing skills and evidence-aware strategy decisions. (GitHub: Python, 15 stars, last push 2026-09-04)
 - [Rafiq Bot](https://github.com/imMamdouhaboammar/Rafiq-Bot) · Marketing Systems, Agents & Conversational AI: Multimodal AI companion for Egyptian Arabic. (GitHub: TypeScript, 1 stars, last push 2026-10-13)
 - [Replica Square](https://github.com/imMamdouhaboammar/replica-square) · Experimental & Engineering Builds: Reverse-engineering architecture and clean-room reconstruction research. (GitHub: Rust, 1 stars, last push 2026-11-06)
@@ -36,10 +36,10 @@ Product research and PRDs, technical documentation, issue discovery and bounded 
 
 ## Snapshot and measurement scope
 
-- Public snapshot: 2027-01-02T06:16:35.607Z; 143 public repositories, 86 followers (GitHub user API).
+- Public snapshot: 2027-01-02T06:38:41.789Z; 143 public repositories, 86 followers (GitHub user API).
 - Curated entries: 155; 152 owned-account entries, 3 external entries; 88 currently verified public entries, 67 historical entries; 10 categories.
 - Active-focus count: 19 selected public, non-archived repositories; not evidence of ongoing daily development.
-- Activity snapshot: 2027-01-02T06:16:35.607Z (UTC); 7,873 commit contributions, current streak 19 days, longest streak 152 days, 97 contributions in that snapshot's calendar year.
+- Activity snapshot: 2027-01-02T06:38:41.789Z (UTC); 7,876 commit contributions, current streak 19 days, longest streak 152 days, 101 contributions in that snapshot's calendar year.
 - Last completed line scan: 2027-01-02T06:16:43.774Z; 18,772,409 added, 3,153,974 deleted, 21,926,383 changed lines; 10,118 non-merge commits scanned, 1,562 merges excluded.
 - Illustrative tokens: 701,644,256 (526,233,192 input + 175,411,064 output); 8 tokens/changed line × 4 session factor. Not measured usage or actual spending. Commit search covers GitHub-indexed matching authored commits, not every push event.
 - API rate scenarios (reviewed 2027-01-02): GPT-5.6 Sol $7893.50 ($5/M input, $30/M output); Claude Fable 5 $14032.89 ($10/M input, $50/M output).
