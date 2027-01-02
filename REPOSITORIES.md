@@ -1,7 +1,7 @@
 # Repositories catalog · Mamdouh Aboammar
 
 > **155 curated entries**: **152** owned-account entries and **3** external-account entries. **88** currently verified public catalog entries; **67** historical entries not publicly verified. **10** categories. Selected catalog, not a count of all owned public repositories.
-> GitHub account: **143 public repositories**, **86 followers** · public metadata snapshot **2027-01-02T10:33:46.599Z** · **19 active-focus repositories** (selected, public and non-archived).
+> GitHub account: **143 public repositories**, **86 followers** · public metadata snapshot **2027-01-02T11:45:52.121Z** · **19 active-focus repositories** (selected, public and non-archived).
 > Historical descriptions are retained from the previous catalog, not refreshed claims. No private repository API data is collected. Public metadata does not imply an open-source license, production readiness or active maintenance.
 
 ## Flagship projects
@@ -1114,10 +1114,10 @@
 
 ## Snapshot and measurement scope
 
-- Public snapshot: 2027-01-02T10:33:46.599Z; 143 public repositories, 86 followers (GitHub user API).
+- Public snapshot: 2027-01-02T11:45:52.121Z; 143 public repositories, 86 followers (GitHub user API).
 - Curated entries: 155; 152 owned-account entries, 3 external entries; 88 currently verified public entries, 67 historical entries; 10 categories.
 - Active-focus count: 19 selected public, non-archived repositories; not evidence of ongoing daily development.
-- Activity snapshot: 2027-01-02T10:33:46.599Z (UTC); 7,878 commit contributions, current streak 19 days, longest streak 152 days, 103 contributions in that snapshot's calendar year.
+- Activity snapshot: 2027-01-02T11:45:52.121Z (UTC); 7,879 commit contributions, current streak 19 days, longest streak 152 days, 105 contributions in that snapshot's calendar year.
 - Last completed line scan: 2027-01-02T10:33:55.425Z; 18,777,779 added, 3,157,533 deleted, 21,935,312 changed lines; 10,119 non-merge commits scanned, 1,566 merges excluded.
 - Illustrative tokens: 701,929,984 (526,447,488 input + 175,482,496 output); 8 tokens/changed line × 4 session factor. Not measured usage or actual spending. Commit search covers GitHub-indexed matching authored commits, not every push event.
 - API rate scenarios (reviewed 2027-01-02): GPT-5.6 Sol $7896.71 ($5/M input, $30/M output); Claude Fable 5 $14038.60 ($10/M input, $50/M output).
