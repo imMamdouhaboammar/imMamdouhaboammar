@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { replaceManagedBlock } from '../lib/markers.mjs';
+import { renderFocus } from '../lib/profile-docs.mjs';
 import { collectPublicProfileStats } from '../lib/github.mjs';
 import { deterministicSummary } from '../lib/summarize.mjs';
 import { renderProjectBlock, renderProfileMetricsBlock, renderPushonomicsBlock } from '../lib/render.mjs';
@@ -25,6 +26,27 @@ test('profile README contains core identity and Pushonomics', () => {
   assert.match(profileReadme, /<!-- profile-metrics:start -->[\s\S]*<!-- profile-metrics:end -->/);
   assert.match(profileReadme, /<!-- pushonomics:start -->[\s\S]*<!-- pushonomics:end -->/);
   assert.doesNotMatch(profileReadme, /dev notes|developer notes|side notes/i);
+});
+
+test('public profile presents projects, not internal audit labels', () => {
+  const block = profileReadme.split('<!-- profile-focus:start -->')[1].split('<!-- profile-focus:end -->')[0];
+  assert.doesNotMatch(profileReadme, /not archived|selected non-archived projects/i);
+  assert.doesNotMatch(block, /not a claim|GitHub metadata|public snapshot/i);
+  assert.match(profileReadme, /\n\n## Highlighted repositories\n\n/);
+  assert.doesNotMatch(profileReadme, /<br\s*\/?>\n## Highlighted repositories/);
+  assert.equal((block.match(/^### /gm) || []).length, 5);
+  assert.equal((block.match(/^\| \[/gm) || []).length, 19);
+  assert.match(block, /\| Repository \| What it does \| Language · Stars \|/);
+});
+
+test('featured metadata is concise and exceptional states remain honest', () => {
+  const base = { group: 'Tools', name: 'Example', en: 'A useful tool', url: 'https://github.com/owner/example', language: 'Rust', stars: 0 };
+  assert.match(renderFocus([{...base, status: 'active', archived: false}]), /\| Rust · ★ 0 \|/);
+  assert.doesNotMatch(renderFocus([{...base, status: 'active', archived: false}]), /archived/i);
+  assert.match(renderFocus([{...base, status: 'archived', archived: true}]), /\(archived\)/);
+  const unverified = renderFocus([{...base, status: 'unverified'}]);
+  assert.doesNotMatch(unverified, /https:\/\/github.com/);
+  assert.match(unverified, /Public access unverified/);
 });
 
 test('replaceManagedBlock changes only the selected marker range', () => {

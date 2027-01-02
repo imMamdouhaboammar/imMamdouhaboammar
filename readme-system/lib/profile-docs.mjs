@@ -16,13 +16,13 @@ export function validateSnapshot(snapshot) {
   numberFields(snapshot.push,['additions','deletions','commits','mergesExcluded']);
   if (snapshot.activity.currentStreak > snapshot.activity.longestStreak) throw new Error('Current streak exceeds longest streak.');
 }
-function renderFocus(projects) {
-  const out = ['Selected projects, not a claim that all are under daily development. Stars, language, archive status and last push are GitHub metadata from the public snapshot.',''];
+export function renderFocus(projects) {
+  const out = [];
   for (const group of new Set(projects.map(project=>project.group))) {
-    out.push(`### ${group}`, '', '| Repository | What it does | GitHub metadata |','|---|---|---|');
+    out.push(`### ${group}`, '', '| Repository | What it does | Language · Stars |','|---|---|---|');
     for (const project of projects.filter(item=>item.group===group)) {
-      const link=project.status==='unverified'?project.name:`[${project.name}](${project.url})`;
-      const meta=project.status==='unverified'?'Public access unverified':`${project.archived?'Archived':'Not archived'} · ${project.language || 'Language not specified'} · ★ ${project.stars} · ${project.pushedAt.slice(0,10)}`;
+      const link=project.status==='unverified'?project.name:`[${project.name}](${project.url})${project.archived?' (archived)':''}`;
+      const meta=project.status==='unverified'?'Public access unverified':[project.language,`★ ${project.stars}`].filter(Boolean).join(' · ');
       out.push(`| ${safeText(link)} | ${safeText(project.en)} | ${safeText(meta)} |`);
     }
     out.push('');
@@ -77,7 +77,7 @@ export function generateProfileFiles({snapshot,rows,focus,username,readme,index}
   const estimate=estimatePushonomics(snapshot.push);
   const next={...snapshot,catalog:counts,projects};
   const metric=metricText(snapshot,counts,estimate);
-  const hero=`**Start here:** ${projects.filter(project=>project.status==='active' && ['whatsapp-agent','motion-graphics-skills','chatgpt-codex-plugin-autopilot','nope'].includes(project.slug)).map(project=>`[${project.name}](${project.url})`).join(' · ')}\n\n${counts.entries} curated entries · ${counts.active} selected non-archived projects · ${snapshot.public.publicRepos} owned public repositories\n\n<sub>Public snapshot: ${snapshot.public.updatedAt}</sub>`;
+  const hero=`**Start here:** ${projects.filter(project=>project.status==='active' && ['whatsapp-agent','motion-graphics-skills','chatgpt-codex-plugin-autopilot','nope'].includes(project.slug)).map(project=>`[${project.name}](${project.url})`).join(' · ')}\n\n${counts.entries} curated entries · ${counts.featured} highlighted projects · ${snapshot.public.publicRepos} owned public repositories\n\n<sub>Public snapshot: ${snapshot.public.updatedAt}</sub>`;
   let updated=replaceManagedBlock(readme,'profile-hero',hero);
   updated=replaceManagedBlock(updated,'profile-focus',renderFocus(projects));
   updated=replaceManagedBlock(updated,'profile-metrics',renderProfileMetricsBlock({...snapshot.activity,...snapshot.public,updatedAt:snapshot.activity.updatedAt,publicUpdatedAt:snapshot.public.updatedAt}));

@@ -15,7 +15,7 @@ I am not training to become a Software Engineer. I want to understand enough eng
 <!-- profile-hero:start -->
 **Start here:** [Nope (formerly anti-ai-scam)](https://github.com/imMamdouhaboammar/nope) · [Plugin Autopilot](https://github.com/imMamdouhaboammar/chatgpt-codex-plugin-autopilot) · [Motion Graphics Skills](https://github.com/imMamdouhaboammar/motion-graphics-skills) · [Fable · WhatsApp Agent](https://github.com/imMamdouhaboammar/whatsapp-agent)
 
-155 curated entries · 19 selected non-archived projects · 143 owned public repositories
+155 curated entries · 19 highlighted projects · 143 owned public repositories
 
 <sub>Public snapshot: 2027-01-02T10:33:46.599Z</sub>
 <!-- profile-hero:end -->
@@ -211,55 +211,52 @@ I'm most useful when a team needs someone who can move between commercial contex
 
 </details>
 
-<br>
 ## Highlighted repositories
 
 <!-- profile-focus:start -->
-Selected projects, not a claim that all are under daily development. Stars, language, archive status and last push are GitHub metadata from the public snapshot.
-
 ### AI Security, Guards & Verification
 
-| Repository | What it does | GitHub metadata |
+| Repository | What it does | Language · Stars |
 |---|---|---|
-| [Anti-Slop Engineering](https://github.com/imMamdouhaboammar/anti-slop-engineering) | Engineering discipline and diff-review guardrails for AI coding agents. | Not archived · Python · ★ 7 · 2026-12-28 |
-| [Bug Killer](https://github.com/imMamdouhaboammar/bug-killer) | Vulnerability discovery and bug investigation. | Not archived · Python · ★ 11 · 2026-12-28 |
-| [OpenReview](https://github.com/imMamdouhaboammar/openreview) | Automated GitHub PR review with a configurable sandbox. | Not archived · Rust · ★ 2 · 2026-11-06 |
-| [Nope (formerly anti-ai-scam)](https://github.com/imMamdouhaboammar/nope) | Local macOS firewall for AI agents; flags risky actions for review. | Not archived · Rust · ★ 0 · 2027-01-02 |
+| [Anti-Slop Engineering](https://github.com/imMamdouhaboammar/anti-slop-engineering) | Engineering discipline and diff-review guardrails for AI coding agents. | Python · ★ 7 |
+| [Bug Killer](https://github.com/imMamdouhaboammar/bug-killer) | Vulnerability discovery and bug investigation. | Python · ★ 11 |
+| [OpenReview](https://github.com/imMamdouhaboammar/openreview) | Automated GitHub PR review with a configurable sandbox. | Rust · ★ 2 |
+| [Nope (formerly anti-ai-scam)](https://github.com/imMamdouhaboammar/nope) | Local macOS firewall for AI agents; flags risky actions for review. | Rust · ★ 0 |
 
 ### Agent Infrastructure, Bridges & Tooling
 
-| Repository | What it does | GitHub metadata |
+| Repository | What it does | Language · Stars |
 |---|---|---|
-| [Plugin Autopilot](https://github.com/imMamdouhaboammar/chatgpt-codex-plugin-autopilot) | Turns agentic repositories into validated ChatGPT and Codex plugins. | Not archived · Python · ★ 251 · 2026-12-12 |
-| [Omni Skill](https://github.com/imMamdouhaboammar/omni-skill) | Cross-host skill engineering and distribution. | Not archived · Python · ★ 7 · 2026-10-29 |
-| [A2M](https://github.com/imMamdouhaboammar/a2m) | Local MCP bridge between AI clients and development machines. | Not archived · Go · ★ 2 · 2026-12-23 |
-| [Get Things Done](https://github.com/imMamdouhaboammar/get-things-done) | Turns fuzzy requests into verifiable deliverables. | Not archived · Python · ★ 4 · 2026-10-29 |
-| [Flowrail](https://github.com/imMamdouhaboammar/Flowrail) | Context discipline for AI-assisted development. | Not archived · Rust · ★ 1 · 2026-12-20 |
-| [Distill Anything](https://github.com/imMamdouhaboammar/distill-anything) | Extracts source-grounded, novelty-checked agent skills from repositories. | Not archived · TypeScript · ★ 2 · 2026-12-18 |
+| [Plugin Autopilot](https://github.com/imMamdouhaboammar/chatgpt-codex-plugin-autopilot) | Turns agentic repositories into validated ChatGPT and Codex plugins. | Python · ★ 251 |
+| [Omni Skill](https://github.com/imMamdouhaboammar/omni-skill) | Cross-host skill engineering and distribution. | Python · ★ 7 |
+| [A2M](https://github.com/imMamdouhaboammar/a2m) | Local MCP bridge between AI clients and development machines. | Go · ★ 2 |
+| [Get Things Done](https://github.com/imMamdouhaboammar/get-things-done) | Turns fuzzy requests into verifiable deliverables. | Python · ★ 4 |
+| [Flowrail](https://github.com/imMamdouhaboammar/Flowrail) | Context discipline for AI-assisted development. | Rust · ★ 1 |
+| [Distill Anything](https://github.com/imMamdouhaboammar/distill-anything) | Extracts source-grounded, novelty-checked agent skills from repositories. | TypeScript · ★ 2 |
 
 ### Creative, Motion & Visual Systems
 
-| Repository | What it does | GitHub metadata |
+| Repository | What it does | Language · Stars |
 |---|---|---|
-| [Motion Graphics Skills](https://github.com/imMamdouhaboammar/motion-graphics-skills) | Creative direction and code-based motion graphics with HyperFrames. | Not archived · JavaScript · ★ 114 · 2026-12-29 |
-| [LinkedIn Animated Infographics](https://github.com/imMamdouhaboammar/linkedin-animated-infographics) | Deterministic looping infographic GIFs with Arabic and RTL support. | Not archived · Python · ★ 20 · 2026-12-07 |
-| [Designly](https://github.com/imMamdouhaboammar/designly) | Art direction and AI image and video workflows. | Not archived · HTML · ★ 10 · 2026-10-23 |
+| [Motion Graphics Skills](https://github.com/imMamdouhaboammar/motion-graphics-skills) | Creative direction and code-based motion graphics with HyperFrames. | JavaScript · ★ 114 |
+| [LinkedIn Animated Infographics](https://github.com/imMamdouhaboammar/linkedin-animated-infographics) | Deterministic looping infographic GIFs with Arabic and RTL support. | Python · ★ 20 |
+| [Designly](https://github.com/imMamdouhaboammar/designly) | Art direction and AI image and video workflows. | HTML · ★ 10 |
 
 ### Marketing Systems, Agents & Conversational AI
 
-| Repository | What it does | GitHub metadata |
+| Repository | What it does | Language · Stars |
 |---|---|---|
-| [Fable · WhatsApp Agent](https://github.com/imMamdouhaboammar/whatsapp-agent) | Self-hosted WhatsApp copilot and CRM with per-chat automation and review. | Not archived · TypeScript · ★ 3 · 2027-01-02 |
-| [FunnelScript](https://github.com/funnelscript/funnelscript) | Declarative marketing simulation language, deterministic discrete-event runtime and operations-research solver. | Not archived · Python · ★ 1 · 2027-01-02 |
-| [Marketing Council Pack](https://github.com/imMamdouhaboammar/marketing-council-pack) | Specialist marketing skills and evidence-aware strategy decisions. | Not archived · Python · ★ 15 · 2026-09-04 |
-| [Rafiq Bot](https://github.com/imMamdouhaboammar/Rafiq-Bot) | Multimodal AI companion for Egyptian Arabic. | Not archived · TypeScript · ★ 1 · 2026-10-13 |
+| [Fable · WhatsApp Agent](https://github.com/imMamdouhaboammar/whatsapp-agent) | Self-hosted WhatsApp copilot and CRM with per-chat automation and review. | TypeScript · ★ 3 |
+| [FunnelScript](https://github.com/funnelscript/funnelscript) | Declarative marketing simulation language, deterministic discrete-event runtime and operations-research solver. | Python · ★ 1 |
+| [Marketing Council Pack](https://github.com/imMamdouhaboammar/marketing-council-pack) | Specialist marketing skills and evidence-aware strategy decisions. | Python · ★ 15 |
+| [Rafiq Bot](https://github.com/imMamdouhaboammar/Rafiq-Bot) | Multimodal AI companion for Egyptian Arabic. | TypeScript · ★ 1 |
 
 ### Experimental & Engineering Builds
 
-| Repository | What it does | GitHub metadata |
+| Repository | What it does | Language · Stars |
 |---|---|---|
-| [Replica Square](https://github.com/imMamdouhaboammar/replica-square) | Reverse-engineering architecture and clean-room reconstruction research. | Not archived · Rust · ★ 1 · 2026-11-06 |
-| [Code in Nothing](https://github.com/imMamdouhaboammar/code-in-nothing) | Bounded evolutionary program-synthesis research prototype. | Not archived · TeX · ★ 1 · 2026-11-06 |
+| [Replica Square](https://github.com/imMamdouhaboammar/replica-square) | Reverse-engineering architecture and clean-room reconstruction research. | Rust · ★ 1 |
+| [Code in Nothing](https://github.com/imMamdouhaboammar/code-in-nothing) | Bounded evolutionary program-synthesis research prototype. | TeX · ★ 1 |
 <!-- profile-focus:end -->
 
 <details>

@@ -43,5 +43,8 @@ jobs:
       - run: node --test readme-system/test/*.test.mjs
       - run: node readme-system/update-profile.mjs --check
       - run: node readme-system/check-profile-links.mjs
+      - run: node readme-system/check-profile-render.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: node portfolio/build.mjs && git diff --exit-code -- portfolio/index.html portfolio/ar/index.html
       - run: bun run lint
