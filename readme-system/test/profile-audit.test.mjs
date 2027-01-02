@@ -53,6 +53,7 @@ test('GitHub API backs off only for confirmed rate limits and never retries ordi
   assert.equal(rateLimitDelay({status:403,headers:new Headers(),message:'Resource not accessible by integration',attempt:0,now:1000}),null);
   assert.equal(rateLimitDelay({status:403,headers:new Headers({'x-ratelimit-remaining':'0','x-ratelimit-reset':'6'}),message:'',attempt:0,now:1000}),6000);
   assert.equal(rateLimitDelay({status:429,headers:new Headers({'retry-after':'7'}),message:'',attempt:0,now:1000}),7000);
+  assert.equal(rateLimitDelay({status:403,headers:new Headers({'retry-after':'1','x-ratelimit-remaining':'0','x-ratelimit-reset':'6'}),message:'',attempt:0,now:1000}),6000);
   assert.equal(rateLimitDelay({status:403,headers:new Headers(),message:'You have exceeded a secondary rate limit.',attempt:1,now:1000}),120000);
   let calls=0; const sleeps=[];
   const result=await githubRequest('/search/commits',{token:'fixture',logLabel:'test search',
@@ -64,4 +65,17 @@ test('GitHub API backs off only for confirmed rate limits and never retries ordi
   });
   assert.deepEqual(result,{items:[]});assert.equal(calls,2);assert.deepEqual(sleeps,[1000]);
   await assert.rejects(githubRequest('/search/commits',{logLabel:'test search',fetcher:async()=>new Response(JSON.stringify({message:'Forbidden'}),{status:403}),sleep:async()=>assert.fail('Unexpected retry')}),/HTTP 403/);
+});
+
+test('wide search shards avoid unstable pagination even below the 1000-result API cap',async()=>{
+  const calls=[];
+  const search=async({from,to,page})=>{
+    calls.push({from:from.getUTCSeconds(),to:to.getUTCSeconds(),page});
+    if(from.getTime()!==to.getTime()) return {total_count:101,incomplete_results:false,items:Array.from({length:100},(_,i)=>({node_id:'wide'+i,sha:'wide'+i}))};
+    const start=from.getUTCSeconds();
+    return {total_count:1,incomplete_results:false,items:[{node_id:'s'+start,sha:'s'+start}]};
+  };
+  const rows=await searchCommitsInRange({from:new Date('2027-01-01T00:00:00Z'),to:new Date('2027-01-01T00:00:01Z'),search});
+  assert.equal(rows.length,2);
+  assert.ok(calls.every(call=>call.page===1));
 });

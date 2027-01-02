@@ -52,8 +52,10 @@ const RTL = new Set(['ar', 'he', 'fa', 'ur']);
 /** Localised value: a plain string/array applies to every locale, an object is keyed by locale. */
 function tx(v, code) {
   if (v == null) return '';
-  if (typeof v === 'string' || typeof v === 'number' || Array.isArray(v)) return v;
-  if (typeof v === 'object') return v[code] ?? v[DEFAULT] ?? Object.values(v)[0] ?? '';
+  // The profile is decoded from JSON; localized maps must be plain records.
+  const kind = Object.prototype.toString.call(v);
+  if (kind === '[object String]' || kind === '[object Number]' || Array.isArray(v)) return v;
+  if (Object.getPrototypeOf(v) === Object.prototype) return v[code] ?? v[DEFAULT] ?? Object.values(v)[0] ?? '';
   return '';
 }
 const list = (v, code) => { const x = tx(v, code); return Array.isArray(x) ? x : (x ? [x] : []); };
@@ -397,78 +399,81 @@ function structuredData(code) {
     '@type': 'Person',
     '@id': personId,
     name: tx(PERSON.name, code),
-    ...(alt.length ? { alternateName: alt } : {}),
-    ...(url ? { url } : {}),
-    ...(img ? { image: img } : {}),
-    ...(EMAIL ? { email: `mailto:${EMAIL}` } : {}),
-    jobTitle: tx(PERSON.jobTitle, code),
-    description: metaDescription(code),
-    ...(l.city || l.country ? { address: { '@type': 'PostalAddress', ...(tx(l.city, 'en') ? { addressLocality: tx(l.city, 'en') } : {}), ...(l.countryCode || tx(l.country, 'en') ? { addressCountry: l.countryCode || tx(l.country, 'en') } : {}) } } : {}),
-    ...(PERSON.languages?.length ? { knowsLanguage: PERSON.languages } : {}),
-    ...(PERSON.knowsAbout?.length ? { knowsAbout: PERSON.knowsAbout } : {}),
-    ...(PERSON.worksFor?.name ? { worksFor: { '@type': 'Organization', name: PERSON.worksFor.name, ...(PERSON.worksFor.url ? { url: PERSON.worksFor.url } : {}) } } : {}),
-    ...((PERSON.alumniOf || []).length ? { alumniOf: PERSON.alumniOf.map((a) => ({ '@type': 'EducationalOrganization', name: a.name || a, ...(a.url ? { url: a.url } : {}) })) } : {}),
-    hasOccupation: {
-      '@type': 'Occupation',
-      name: tx(PERSON.jobTitle, code),
-      ...(tx(FIELD.specialty, code) ? { description: tx(FIELD.specialty, code) } : {}),
-      ...(l.countryCode || tx(l.country, 'en') ? { occupationLocation: { '@type': 'Country', name: tx(l.country, 'en') || l.countryCode } } : {}),
-      ...((P.skills?.groups || []).length ? { skills: (P.skills.groups || []).flatMap((g) => g.items || []).slice(0, 30).join(', ') } : {}),
-    },
-    ...(SOCIALS.length ? { sameAs: SOCIALS.map((s) => s.url) } : {}),
-    ...((PERSON.availability || {}).open !== false && availabilityTypes('en').length ? {
-      seeks: { '@type': 'Demand', name: `${joinList(availabilityTypes('en'), 'en')} work`, ...(list((PERSON.availability || {}).markets, 'en').length ? { areaServed: list(PERSON.availability.markets, 'en') } : {}) },
-    } : {}),
   };
+  if (alt.length) person.alternateName = alt;
+  if (url) person.url = url;
+  if (img) person.image = img;
+  if (EMAIL) person.email = `mailto:${EMAIL}`;
+  person.jobTitle = tx(PERSON.jobTitle, code);
+  person.description = metaDescription(code);
+  if (l.city || l.country) {
+    const address = { '@type': 'PostalAddress' };
+    if (tx(l.city, 'en')) address.addressLocality = tx(l.city, 'en');
+    if (l.countryCode || tx(l.country, 'en')) address.addressCountry = l.countryCode || tx(l.country, 'en');
+    person.address = address;
+  }
+  if (PERSON.languages?.length) person.knowsLanguage = PERSON.languages;
+  if (PERSON.knowsAbout?.length) person.knowsAbout = PERSON.knowsAbout;
+  if (PERSON.worksFor?.name) {
+    const employer = { '@type': 'Organization', name: PERSON.worksFor.name };
+    if (PERSON.worksFor.url) employer.url = PERSON.worksFor.url;
+    person.worksFor = employer;
+  }
+  if (PERSON.alumniOf?.length) {
+    person.alumniOf = PERSON.alumniOf.map(a => {
+      const organization = { '@type': 'EducationalOrganization', name: a.name || a };
+      if (a.url) organization.url = a.url;
+      return organization;
+    });
+  }
+  const occupation = { '@type': 'Occupation', name: tx(PERSON.jobTitle, code) };
+  if (tx(FIELD.specialty, code)) occupation.description = tx(FIELD.specialty, code);
+  if (l.countryCode || tx(l.country, 'en')) occupation.occupationLocation = { '@type': 'Country', name: tx(l.country, 'en') || l.countryCode };
+  if (P.skills?.groups?.length) occupation.skills = P.skills.groups.flatMap(g => g.items || []).slice(0, 30).join(', ');
+  person.hasOccupation = occupation;
+  if (SOCIALS.length) person.sameAs = SOCIALS.map(s => s.url);
+  if (PERSON.availability?.open !== false && availabilityTypes('en').length) {
+    const demand = { '@type': 'Demand', name: `${joinList(availabilityTypes('en'), 'en')} work` };
+    if (list(PERSON.availability?.markets, 'en').length) demand.areaServed = list(PERSON.availability.markets, 'en');
+    person.seeks = demand;
+  }
 
-  const page = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfilePage',
-    ...(url ? { '@id': `${url}#page`, url } : {}),
-    name: pageTitle(code),
-    description: metaDescription(code),
-    inLanguage: code,
-    dateModified: UPDATED,
-    mainEntity: { '@id': personId },
-    ...(BASE_URL ? { isPartOf: { '@type': 'WebSite', '@id': `${BASE_URL}#website`, url: BASE_URL, name: tx(PERSON.name, DEFAULT), inLanguage: LOCALES } } : {}),
-  };
+  const page = { '@context': 'https://schema.org', '@type': 'ProfilePage' };
+  if (url) { page['@id'] = `${url}#page`; page.url = url; }
+  page.name = pageTitle(code);
+  page.description = metaDescription(code);
+  page.inLanguage = code;
+  page.dateModified = UPDATED;
+  page.mainEntity = { '@id': personId };
+  if (BASE_URL) page.isPartOf = { '@type': 'WebSite', '@id': `${BASE_URL}#website`, url: BASE_URL, name: tx(PERSON.name, DEFAULT), inLanguage: LOCALES };
 
   const blocks = [person, page];
-
   if (WORK.length) {
-    blocks.push({
-      '@context': 'https://schema.org',
-      '@type': 'ItemList',
-      ...(url ? { '@id': `${url}#work` } : {}),
-      name: tx(ARC.work, code),
-      numberOfItems: WORK.length,
-      itemListElement: WORK.map((w, i) => ({
-        '@type': 'ListItem',
-        position: i + 1,
-        item: {
-          '@type': w.schemaType || ARC.workType,
-          name: tx(w.name, code),
-          description: tx(w.description, code),
-          ...(w.url ? { url: w.url } : {}),
-          ...(w.url && (w.schemaType || ARC.workType) === 'SoftwareSourceCode' && /github|gitlab|bitbucket/.test(w.url) ? { codeRepository: w.url } : {}),
-          ...(w._img && assetAbs(w._img) ? { image: assetAbs(w._img) } : {}),
-          ...(w.year ? { dateCreated: String(w.year) } : {}),
-          ...((w.schemaType || ARC.workType) === 'Course' ? { provider: { '@id': personId } } : { author: { '@id': personId } }),
-          ...(w.tags?.length ? { keywords: w.tags.join(', ') } : {}),
-        },
-      })),
+    const work = { '@context': 'https://schema.org', '@type': 'ItemList' };
+    if (url) work['@id'] = `${url}#work`;
+    work.name = tx(ARC.work, code);
+    work.numberOfItems = WORK.length;
+    work.itemListElement = WORK.map((w, i) => {
+      const item = {'@type': w.schemaType || ARC.workType, name:tx(w.name,code), description:tx(w.description,code)};
+      if (w.url) item.url = w.url;
+      if (w.url && item['@type'] === 'SoftwareSourceCode' && /github|gitlab|bitbucket/.test(w.url)) item.codeRepository = w.url;
+      if (w._img && assetAbs(w._img)) item.image = assetAbs(w._img);
+      if (w.year) item.dateCreated = String(w.year);
+      if (item['@type'] === 'Course') item.provider = {'@id':personId};
+      else item.author = {'@id':personId};
+      if (w.tags?.length) item.keywords = w.tags.join(', ');
+      return { '@type':'ListItem',position:i+1,item };
     });
+    blocks.push(work);
   }
 
   const faq = faqFor(code);
   if (faq.length) {
-    blocks.push({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      ...(url ? { '@id': `${url}#faq` } : {}),
-      inLanguage: code,
-      mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-    });
+    const faqPage = { '@context': 'https://schema.org', '@type':'FAQPage' };
+    if (url) faqPage['@id'] = `${url}#faq`;
+    faqPage.inLanguage=code;
+    faqPage.mainEntity=faq.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}));
+    blocks.push(faqPage);
   }
   // Testimonials are rendered but deliberately not marked up as Review:
   // Google ignores self-serving reviews on a person's own page.

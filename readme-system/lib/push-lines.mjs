@@ -48,13 +48,17 @@ export async function searchCommitsInRange({ username, token, from, to, search =
   if (!Number.isSafeInteger(firstSecond) || !Number.isSafeInteger(lastSecond) || firstSecond > lastSecond) throw new Error('Invalid commit search dates.');
   const first = await search({ ...range, page: 1 });
   if (!Number.isSafeInteger(first.total_count) || first.total_count < 0 || !Array.isArray(first.items)) throw new Error('Invalid commit search response.');
-  if (first.incomplete_results || first.total_count > MAX_SEARCH_RESULTS) {
+  const divide = async () => {
     if (firstSecond === lastSecond) throw new Error('Commit search range cannot split further; refusing partial results.');
     const split = Math.floor((firstSecond + lastSecond) / 2);
     const left = await searchCommitsInRange({ ...range, to: new Date(split * 1000), search });
     const right = await searchCommitsInRange({ ...range, from: new Date((split + 1) * 1000), search });
     return uniqueCommits([...left, ...right]);
-  }
+  };
+  // Multi-page GitHub search may reorder equal timestamps or change total_count while indexing.
+  // Prefer single-page date shards. Only a one-second shard may require validated pagination.
+  if (first.incomplete_results || first.total_count > MAX_SEARCH_RESULTS
+    || (first.total_count > SEARCH_PAGE_SIZE && firstSecond < lastSecond)) return divide();
 
   const items = [...first.items];
   const pageCount = Math.ceil(first.total_count / SEARCH_PAGE_SIZE);
@@ -63,7 +67,11 @@ export async function searchCommitsInRange({ username, token, from, to, search =
     if (result.incomplete_results || result.total_count !== first.total_count || !Array.isArray(result.items)) throw new Error('GitHub commit search count changed or returned incomplete results.');
     items.push(...result.items);
   }
-  if (items.length !== first.total_count || items.some(item => !item.node_id || !item.sha)) throw new Error('GitHub commit search count or node IDs did not match.');
+  if (items.length !== first.total_count) {
+    if (firstSecond < lastSecond) return divide();
+    throw new Error('GitHub commit search count did not match.');
+  }
+  if (items.some(item=>!item.node_id || !item.sha)) throw new Error('GitHub commit search node IDs did not match.');
   const locations = new Set(items.map(item=>`${item.repository?.id || 'repo'}:${item.sha}`));
   if (locations.size !== items.length) throw new Error('GitHub commit search pagination repeated a repository commit.');
   return uniqueCommits(items);
@@ -167,7 +175,9 @@ export async function collectPushedLineWindows({
       windows.push({ ...cached, year });
       continue;
     }
-    windows.push(await scanYear({ username, token, year, now }));
+    const window=await scanYear({ username, token, year, now });
+    console.log(`Completed line scan for ${year}: ${window.commits} non-merge commits, ${window.mergesExcluded} merges excluded.`);
+    windows.push(window);
   }
 
   return {

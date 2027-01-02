@@ -44,4 +44,4 @@ jobs:
       - run: node readme-system/update-profile.mjs --check
       - run: node readme-system/check-profile-links.mjs
       - run: node portfolio/build.mjs && git diff --exit-code -- portfolio/index.html portfolio/ar/index.html
-      - run: bun x --no-install oxlint readme-system portfolio/content.mjs assets/portfolio/app.js
+      - run: bun run lint

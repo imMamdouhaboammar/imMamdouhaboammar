@@ -4,12 +4,13 @@ const API_ROOT = 'https://api.github.com';
 export function rateLimitDelay({status,headers,message,attempt,now=Date.now()}) {
   if (![403,429].includes(status)) return null;
   const retryAfter=headers.get('retry-after');
-  if (retryAfter !== null && Number.isFinite(Number(retryAfter)) && Number(retryAfter) >= 0) return Math.max(1000,Number(retryAfter)*1000);
+  const retryMs=retryAfter!==null && Number.isFinite(Number(retryAfter)) && Number(retryAfter)>=0 ? Math.max(1000,Number(retryAfter)*1000) : null;
   if (headers.get('x-ratelimit-remaining') === '0') {
     const reset=Number(headers.get('x-ratelimit-reset'));
-    if (Number.isFinite(reset) && reset*1000 > now) return reset*1000-now+1000;
-    return 60_000;
+    const resetMs=Number.isFinite(reset) && reset*1000>now ? reset*1000-now+1000 : 60_000;
+    return Math.max(retryMs ?? 0,resetMs);
   }
+  if (retryMs!==null) return retryMs;
   if (status===429 || /rate limit|abuse detection/i.test(message)) return 60_000 * 2**attempt;
   return null;
 }

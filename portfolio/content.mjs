@@ -22,7 +22,7 @@ export const LINKS = {
   facebook: 'https://www.facebook.com/mamdouhboammar',
   website: 'https://mamdouhaboammar.com/',
   prepilot: 'https://app.prepilot-system-agency.space/',
-  prepilotOrg: 'https://prepilot-system-agency.space/',
+  prepilotOrg: 'https://app.prepilot-system-agency.space/',
   whatsapp: 'https://wa.me/201092677269',
   email: 'mamdouhfces1997@gmail.com',
 };
