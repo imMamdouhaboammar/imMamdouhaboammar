@@ -7,25 +7,25 @@ export async function githubRequest(path, {
   accept = 'application/vnd.github+json',
   logLabel,
 } = {}) {
-  const fetchOptions = {
-    method,
-    headers: {
-      accept,
-      authorization: token ? `Bearer ${token}` : undefined,
-      'content-type': body ? 'application/json' : undefined,
-      'x-github-api-version': '2022-11-28',
-      'user-agent': 'mamdouh-readme-intelligence',
-    },
+  const url = new URL(path, API_ROOT);
+  if (url.origin !== API_ROOT) throw new Error('GitHub API request must stay on api.github.com.');
+  const headers = {
+    accept,
+    'x-github-api-version': '2022-11-28',
+    'user-agent': 'mamdouh-readme-intelligence',
   };
-  if (body) {
-    fetchOptions.body = JSON.stringify(body);
-  }
-  const response = await fetch(path.startsWith('http') ? path : `${API_ROOT}${path}`, fetchOptions);
+  if (token) headers.authorization = `Bearer ${token}`;
+  if (body) headers['content-type'] = 'application/json';
+  const fetchOptions = { method, headers, signal: AbortSignal.timeout(60_000) };
+  if (body) fetchOptions.body = JSON.stringify(body);
+  const response = await fetch(url, fetchOptions);
 
   if (!response.ok) {
     const safeTarget = logLabel || (path.startsWith('http') ? 'GitHub resource' : path);
     const detail = logLabel ? '' : `: ${(await response.text()).slice(0, 180)}`;
-    throw new Error(`GitHub API ${method} ${safeTarget} failed with HTTP ${response.status}${detail}`);
+    const error = new Error(`GitHub API ${method} ${safeTarget} failed with HTTP ${response.status}${detail}`);
+    error.status = response.status;
+    throw error;
   }
   return response.json();
 }
@@ -106,25 +106,34 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
   }
 }`;
 
-export async function collectContributionWindows({ username, token, now = new Date() }) {
+export async function collectContributionWindows({ username, token, now = new Date(), request = githubRequest }) {
   if (!token) throw new Error('PROFILE_METRICS_TOKEN is required.');
-  const user = await githubRequest(`/users/${username}`, { token });
+  const user = await request(`/users/${encodeURIComponent(username)}`, { token });
   const firstYear = new Date(user.created_at).getUTCFullYear();
   const lastYear = now.getUTCFullYear();
+  if (!Number.isInteger(firstYear) || firstYear > lastYear) throw new Error('Invalid GitHub account creation date.');
   const windows = [];
 
   for (let year = firstYear; year <= lastYear; year += 1) {
     const from = new Date(Date.UTC(year, 0, 1));
     const endOfYear = new Date(Date.UTC(year + 1, 0, 1) - 1_000);
     const to = endOfYear < now ? endOfYear : now;
-    const payload = await githubRequest('/graphql', {
+    const payload = await request('/graphql', {
       token,
       method: 'POST',
+      logLabel: 'contribution collection',
       body: { query: CONTRIBUTIONS_QUERY, variables: { login: username, from: from.toISOString(), to: to.toISOString() } },
     });
-    if (payload.errors?.length) throw new Error(`GitHub GraphQL contribution query failed: ${payload.errors[0].message}`);
+    if (payload.errors?.length) throw new Error(`GitHub GraphQL contribution query failed for ${year}.`);
     const collection = payload.data?.user?.contributionsCollection;
     if (!collection) throw new Error(`No contribution collection returned for ${year}.`);
+    for (const field of ['totalCommitContributions','totalIssueContributions','totalPullRequestContributions','totalPullRequestReviewContributions','restrictedContributionsCount']) {
+      if (!Number.isSafeInteger(collection[field]) || collection[field] < 0) throw new Error(`Invalid contribution count: ${field} for ${year}.`);
+    }
+    const calendar = collection.contributionCalendar;
+    if (!Number.isSafeInteger(calendar?.totalContributions) || calendar.totalContributions < 0 || !Array.isArray(calendar.weeks)) throw new Error(`Invalid contribution calendar for ${year}.`);
+    const days = calendar.weeks.flatMap(week => week.contributionDays);
+    if (days.some(day => !day || !/^\d{4}-\d{2}-\d{2}$/.test(day.date) || !Number.isSafeInteger(day.contributionCount) || day.contributionCount < 0)) throw new Error(`Invalid contribution day for ${year}.`);
     windows.push({
       year,
       commits: collection.totalCommitContributions,
@@ -132,8 +141,8 @@ export async function collectContributionWindows({ username, token, now = new Da
       pullRequests: collection.totalPullRequestContributions,
       reviews: collection.totalPullRequestReviewContributions,
       restricted: collection.restrictedContributionsCount,
-      calendarTotal: collection.contributionCalendar.totalContributions,
-      days: collection.contributionCalendar.weeks.flatMap((week) => week.contributionDays),
+      calendarTotal: calendar.totalContributions,
+      days: days.filter(day => day.date >= from.toISOString().slice(0, 10) && day.date <= to.toISOString().slice(0, 10)),
     });
   }
   return windows;

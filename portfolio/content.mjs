@@ -1,3 +1,5 @@
+import snapshot from '../readme-system/generated/profile-snapshot.json' with {type:'json'};
+
 // Bilingual content model for the portfolio page.
 // Every string here is sourced from the profile README, PRODUCT.md and llms.txt.
 // Both locales share one shape so the EN and AR pages stay structurally identical.
@@ -9,7 +11,7 @@ export const SITE = {
   arPath: '/portfolio/ar/',
   avatar: 'assets/portfolio/avatar.png',
   banner: '998630e3-6b03-458f-a255-003cc4fcf38a.png',
-  updated: '2026-09-19',
+  updated: snapshot.public.updatedAt.slice(0,10),
 };
 
 export const LINKS = {
@@ -25,127 +27,20 @@ export const LINKS = {
   email: 'mamdouhfces1997@gmail.com',
 };
 
+const number = value => new Intl.NumberFormat('en-US').format(value);
 export const STATS = [
-  { value: '142', en: 'Public and private repositories', ar: 'مستودع عام وخاص' },
-  { value: '4,869', en: 'Commit contributions', ar: 'مساهمة Commit' },
-  { value: '8,947', en: 'Contributions this year', ar: 'مساهمة خلال السنة' },
-  { value: '81', en: 'Day contribution streak', ar: 'يوم شغل متواصل' },
+  { value:number(snapshot.catalog.entries), en:'Curated catalog entries', ar:'مستودع مختار في الكتالوج' },
+  { value:number(snapshot.public.publicRepos), en:'Public repositories', ar:'مستودع عام' },
+  { value:number(snapshot.catalog.active), en:'Selected non-archived projects', ar:'مشروع مختار غير مؤرشف' },
+  { value:number(snapshot.public.followers), en:'GitHub followers', ar:'متابع على GitHub' },
 ];
 
-export const PROJECTS = [
-  {
-    name: 'Get Fable', slug: 'get-fable',
-    url: 'https://github.com/imMamdouhaboammar/get-fable',
-    en: 'A coding-agent harness built around research, planning, TDD, verification, review, red-teaming, recovery, and persistent context.',
-    ar: 'بيئة تشغيل لوكلاء الكود مبنية حول البحث والتخطيط وTDD والتحقق والمراجعة واختبار الاختراق والتعافي والسياق المستمر.',
-    tags: ['planning', 'TDD', 'verification'],
-  },
-  {
-    name: 'Agent Kernel', slug: 'agent-kernel',
-    url: 'https://github.com/imMamdouhaboammar/agent-kernel',
-    en: 'Memory, governance, trust boundaries, and failure lessons for coding agents across multiple hosts.',
-    ar: 'ذاكرة وحوكمة وحدود ثقة ودروس أعطال لوكلاء الكود عبر أكثر من بيئة تشغيل.',
-    tags: ['agent memory', 'governance', 'trust boundaries'],
-  },
-  {
-    name: 'Riqor', slug: 'riqor',
-    url: 'https://github.com/imMamdouhaboammar/riqor',
-    en: 'Evidence gates and session continuity for AI coding agents. No evidence, no ship.',
-    ar: 'بوابات إثبات واستمرارية جلسة لوكلاء الكود. الشغل يعدي لما يبقى معاه دليل.',
-    tags: ['evidence gates', 'session continuity'],
-  },
-  {
-    name: 'Delegate Team', slug: 'delegate-team',
-    url: 'https://github.com/imMamdouhaboammar/delegate-team',
-    en: 'A CLI for routing bounded coding work across local agents with explicit task ownership and a reviewable shipping chain.',
-    ar: 'أداة CLI لتوزيع مهام كود محدودة النطاق على وكلاء محليين، مع ملكية واضحة لكل مهمة وسلسلة تسليم قابلة للمراجعة.',
-    tags: ['multi-agent', 'task routing', 'CLI'],
-  },
-  {
-    name: 'Dokion', slug: 'dokion',
-    url: 'https://github.com/imMamdouhaboammar/dokion',
-    en: 'A repository-owned hardening playbook that turns security and quality work into explicit, verifiable steps with rollback paths.',
-    ar: 'دليل تأمين يعيش داخل المستودع، يحول شغل الأمان والجودة إلى خطوات واضحة قابلة للتحقق ومعاها مسار تراجع.',
-    tags: ['hardening', 'evidence', 'rollback'],
-  },
-  {
-    name: 'Unslop Preflight', slug: 'unslop-preflight',
-    url: 'https://github.com/imMamdouhaboammar/unslop-preflight',
-    en: 'Frontend quality gates that challenge generic UI decisions before an agent starts writing the implementation.',
-    ar: 'بوابات جودة للواجهات تراجع قرارات التصميم المتكررة قبل ما الوكيل يبدأ يكتب التنفيذ.',
-    tags: ['frontend QA', 'design gates', 'preflight'],
-  },
-  {
-    name: 'Rafiq Bot', slug: 'rafiq-bot',
-    url: 'https://github.com/imMamdouhaboammar/Rafiq-Bot',
-    en: 'An open-source multimodal AI companion for Egyptian Arabic with persona synthesis, stateful behavior, tools, and multi-agent orchestration.',
-    ar: 'رفيق ذكاء اصطناعي مفتوح المصدر بالعربي المصري، فيه بناء شخصية وسلوك يحتفظ بالحالة وأدوات وتنسيق بين أكتر من وكيل.',
-    tags: ['Egyptian Arabic', 'multimodal', 'persona engine'],
-  },
-  {
-    name: 'PyMC Marketing MCP', slug: 'pymc-marketing-mcp',
-    url: 'https://github.com/imMamdouhaboammar/pymc-marketing-mcp',
-    en: 'Decision-safe Bayesian marketing science for agents: MMM, diagnostics, CLV, experimentation, budget allocation, provenance, and decision gates.',
-    ar: 'علم تسويق بايزي للوكلاء: MMM وتشخيص للنماذج وCLV وتجارب وتوزيع ميزانية ومصدر بيانات وبوابات قرار.',
-    tags: ['Bayesian MMM', 'MCP', 'decision gates'],
-  },
-  {
-    name: 'WhatsApp AI Supervisor', slug: 'whatsapp-ai-supervisor',
-    url: 'https://github.com/imMamdouhaboammar/whatsapp-ai-supervisor',
-    en: 'A model-agnostic AI supervisor and deterministic permission engine for WhatsApp Cloud API.',
-    ar: 'مشرف ذكاء اصطناعي يشتغل مع أي موديل، ومحرك صلاحيات محدد السلوك لـ WhatsApp Cloud API.',
-    tags: ['WhatsApp API', 'permission engine', 'model agnostic'],
-  },
-  {
-    name: 'Omni Skill', slug: 'omni-skill',
-    url: 'https://github.com/imMamdouhaboammar/omni-skill',
-    en: 'A cross-host skill compiler for ChatGPT, Codex, Claude Code, and Antigravity, built to make one skill definition portable across runtimes.',
-    ar: 'مترجم Skills يشتغل عبر ChatGPT وCodex وClaude Code وAntigravity، عشان تعريف واحد للـ Skill ينتقل بين بيئات التشغيل.',
-    tags: ['cross host', 'skill compiler', 'portable'],
-  },
-  {
-    name: 'Marketing Council Pack', slug: 'marketing-council-pack',
-    url: 'https://github.com/imMamdouhaboammar/marketing-council-pack',
-    en: 'A cross-agent marketing strategy pack with specialist skills, challenge gates, and evidence-aware decision workflows.',
-    ar: 'باقة استراتيجية تسويقية تشتغل عبر أكتر من وكيل، فيها Skills متخصصة وبوابات مراجعة ومسارات قرار قائمة على الدليل.',
-    tags: ['strategy', 'agent skills', 'evidence gates'],
-  },
-  {
-    name: 'Designly', slug: 'designly',
-    url: 'https://github.com/imMamdouhaboammar/designly',
-    en: 'A commercial art-direction plugin with 21 focused skills, bounded specialist agents, AI image and video direction, and independent visual QA.',
-    ar: 'إضافة إدارة فنية تجارية فيها 21 Skill محددة، ووكلاء متخصصين بنطاق واضح، وتوجيه صور وفيديو بالذكاء الاصطناعي، ومراجعة بصرية مستقلة.',
-    tags: ['art direction', 'AI video', 'visual QA'],
-  },
-  {
-    name: 'LinkedIn Animated Infographics', slug: 'linkedin-animated-infographics',
-    url: 'https://github.com/imMamdouhaboammar/linkedin-animated-infographics',
-    en: 'A cross-host visual storytelling workflow for animated 1080x1350 infographics with motion craft, RTL support, and visual QA.',
-    ar: 'مسار عمل للسرد البصري ينتج إنفوجرافيك متحرك بمقاس 1080×1350، مع صنعة حركة ودعم RTL ومراجعة بصرية.',
-    tags: ['visual storytelling', 'motion', 'RTL'],
-  },
-  {
-    name: 'PatchPilot', slug: 'patchpilot',
-    url: 'https://github.com/imMamdouhaboammar/PatchPilot',
-    en: 'Turns ChatGPT Web into a PR-only GitHub agent. It inspects a repo, implements one focused change, opens a reviewable PR, and stops there.',
-    ar: 'يحول ChatGPT Web لوكيل GitHub شغله ينتهي عند الـ PR: يفحص المستودع، ينفذ تغيير واحد محدد، يفتح PR للمراجعة، ويقف.',
-    tags: ['PR only', 'review ready', 'Python'],
-  },
-  {
-    name: 'Conversion Copywriting Engine', slug: 'conversion-copywriting-engine',
-    url: 'https://github.com/imMamdouhaboammar/conversion-copywriting-engine',
-    en: 'Research, drafting, and copy-audit pipeline tuned for MENA markets and Arabic conversion work.',
-    ar: 'مسار بحث وكتابة ومراجعة كوبي، معاير على أسواق الشرق الأوسط وشمال أفريقيا وشغل التحويل بالعربي.',
-    tags: ['conversion copy', 'MENA', 'copy audit'],
-  },
-  {
-    name: 'Stop-Slop', slug: 'stop-slop',
-    url: 'https://github.com/imMamdouhaboammar/stop-slop',
-    en: 'Linter and pattern analyzer that removes predictable AI writing tropes from product and software copy.',
-    ar: 'أداة فحص وتحليل أنماط، بتشيل التراكيب المتوقعة من كتابة الذكاء الاصطناعي في نصوص المنتج والسوفتوير.',
-    tags: ['linting', 'copy quality', 'anti-slop'],
-  },
-];
+export const PROJECTS = snapshot.projects.filter(project=>project.status!=='unverified').map(project=>({
+  ...project,
+  tags:[project.language || 'Language not specified',`★ ${project.stars}`,project.status==='archived'?'Archived':'Not archived'],
+  en:project.status==='archived'?project.en+' (Archived)':project.en,
+  ar:project.status==='archived'?project.ar+' (مؤرشف)':project.ar,
+}));
 
 export const CAPABILITIES = [
   {
@@ -239,7 +134,7 @@ export const LOCALES = {
     code: 'en', dir: 'ltr', htmlLang: 'en', depth: '../',
     switchTo: { label: 'العربية', href: 'ar/', lang: 'ar' },
     title: 'Mamdouh Aboammar : Product Architecture, AI Workflows and Conversion Systems',
-    description: 'Mamdouh Aboammar works between business questions and clean engineering handoffs: product research, PRDs, technical docs, bounded PRs, test design, and AI-assisted workflows. 142 public and private builds. Available for freelance, full-time and part-time work across Egypt, Saudi Arabia, the UAE and the GCC.',
+    description: 'Mamdouh Aboammar works between business questions and clean engineering handoffs: product research, PRDs, technical docs, bounded PRs, test design, and AI-assisted workflows. curated public and private builds. Available for freelance, full-time and part-time work across Egypt, Saudi Arabia, the UAE and the GCC.',
     keywords: 'Mamdouh Aboammar, Product Architecture, AI workflows, agentic tooling, conversion copywriting, PRD writing, technical documentation, MENA product, PrePilot, Egypt, Saudi Arabia, UAE, GCC',
     ogAlt: 'Mamdouh Aboammar, product architecture and AI workflows',
     skip: 'Skip to main content',
@@ -262,7 +157,7 @@ export const LOCALES = {
       titleTail: 'and a clean engineering handoff',
       lede: 'Marketing, business and growth background. I learn Product Architecture by getting close enough to code, Git, tests, docs, maintenance and AI-assisted development to see the constraints before they turn into expensive confusion.',
       primary: 'Start a conversation',
-      secondary: 'Browse 142 builds',
+      secondary: 'Browse curated builds',
       roleLine: 'Founder of PrePilot · Product research, docs, AI workflows',
       availability: 'Open to freelance, full-time and part-time work',
       avatarAlt: 'Portrait of Mamdouh Aboammar',
@@ -280,7 +175,7 @@ export const LOCALES = {
     statsNote: 'Snapshot of the GitHub profile, committed on {date}.',
     sections: {
       work: { kicker: 'What I own', title: 'Six places I can take real responsibility', lede: 'The useful part of this profile sits between commercial context and engineering constraints. These are the pieces of work I can carry end to end.' },
-      builds: { kicker: 'Builds', title: 'Systems getting my attention right now', lede: 'Selected, not exhaustive. Each one is a public repository you can read, clone and challenge.', cta: 'View the full catalogue of 142 repositories' },
+      builds: { kicker: 'Builds', title: 'Highlighted repositories', lede: 'Selected, publicly verified repositories. Archive status and stars are in the GitHub profile.', cta: 'View the full catalogue of curated repositories' },
       stack: { kicker: 'Stack', title: 'Working with and learning', lede: 'Some of this I use daily. Some I am learning deeper through current builds.' },
       method: { kicker: 'Method', title: 'How I work', lede: 'Four rules that decide what gets built and what gets thrown away.' },
       background: { kicker: 'Background', title: 'Where I came from', lede: 'I came into software from the commercial side: performance marketing, conversion, campaign strategy and digital leadership across MENA.' },
@@ -305,7 +200,7 @@ export const LOCALES = {
       { q: 'Is he available for hire?', a: 'Yes. He is open to freelance, full-time and part-time work, across Egypt, Saudi Arabia, the United Arab Emirates and the wider GCC. Email mamdouhfces1997@gmail.com or message him on WhatsApp.' },
       { q: 'Is he a software engineer?', a: 'No. He comes from marketing, business and growth, and is learning Product Architecture by building, documenting, testing and maintaining real software in public. Engineering keeps the final technical judgment on his work.' },
       { q: 'What is PrePilot?', a: 'PrePilot is a marketing workflow product for agencies, freelancers and marketing teams that already work inside ChatGPT or Claude. It provides 526 structured agency workflows and supports Arabic, English and mixed-language briefs. Mamdouh co-founded it and authors its product and workflow direction.' },
-      { q: 'Where can the code be reviewed?', a: 'All of it sits on GitHub under github.com/imMamdouhaboammar, with an interactive catalogue of 142 repositories and a full markdown catalogue organised into ten categories.' },
+      { q: 'Where can the code be reviewed?', a: 'All of it sits on GitHub under github.com/imMamdouhaboammar, with an interactive catalogue of curated repositories and a full markdown catalogue organised into specialized categories.' },
     ],
     contactCards: [
       { icon: 'mail', label: 'Email', value: 'mamdouhfces1997@gmail.com', href: 'mailto:mamdouhfces1997@gmail.com' },
@@ -329,7 +224,7 @@ LOCALES.ar = {
   code: 'ar', dir: 'rtl', htmlLang: 'ar', depth: '../../',
   switchTo: { label: 'English', href: '../', lang: 'en' },
   title: 'ممدوح أبو عمار : Product Architecture وشغل الـ AI وأنظمة التحويل',
-  description: 'ممدوح أبو عمار بيشتغل في المساحة اللي بين السؤال التجاري والتسليم الهندسي الواضح: Product Research وPRDs وتوثيق تقني وPRs محدودة النطاق وتصميم اختبارات وAgentic Workflows. 142 مستودع عام وخاص. متاح لشغل Freelance وFull-time وPart-time في مصر والسعودية والإمارات ودول الخليج.',
+  description: 'ممدوح أبو عمار بيشتغل في المساحة اللي بين السؤال التجاري والتسليم الهندسي الواضح: Product Research وPRDs وتوثيق تقني وPRs محدودة النطاق وتصميم اختبارات وAgentic Workflows. المستودعات عام وخاص. متاح لشغل Freelance وFull-time وPart-time في مصر والسعودية والإمارات ودول الخليج.',
   keywords: 'ممدوح أبو عمار, Product Architecture, وكلاء الذكاء الاصطناعي, كتابة تحويلية, PRD, توثيق تقني, PrePilot, مصر, السعودية, الإمارات, الخليج',
   ogAlt: 'ممدوح أبو عمار، Product Architecture وشغل الذكاء الاصطناعي',
   skip: 'انتقل للمحتوى الأساسي',
@@ -352,7 +247,7 @@ LOCALES.ar = {
     titleTail: 'والتسليم الهندسي الواضح',
     lede: 'خلفيتي Marketing وBusiness وGrowth. وبتعلم Product Architecture عن طريق إني أقرب من الكود وGit والاختبارات والتوثيق والصيانة وشغل الـ AI، عشان أشوف القيود بدري قبل ما تتحول لغموض مكلف.',
     primary: 'ابدأ كلام معايا',
-    secondary: 'اتفرج على 142 مستودع',
+    secondary: 'اتفرج على المستودعات',
     roleLine: 'مؤسس PrePilot · Product Research وتوثيق وشغل AI',
     availability: 'متاح لشغل Freelance وFull-time وPart-time',
     avatarAlt: 'صورة ممدوح أبو عمار',
@@ -370,7 +265,7 @@ LOCALES.ar = {
   statsNote: 'لقطة من بروفايل GitHub، متسجلة بتاريخ {date}.',
   sections: {
     work: { kicker: 'مسؤولياتي', title: 'ست مساحات أقدر أتحمل مسؤوليتها كاملة', lede: 'الجزء المفيد في البروفايل ده موجود بين السياق التجاري والقيود الهندسية. دي المهام اللي أقدر أمشي فيها من أول الفكرة لحد التسليم.' },
-    builds: { kicker: 'الشغل', title: 'الأنظمة اللي واخدة وقتي دلوقتي', lede: 'اختيار من الشغل، مش الكل. كل واحد منهم مستودع عام تقدر تقراه وتنسخه وتناقشه.', cta: 'افتح الكتالوج الكامل لـ 142 مستودع' },
+    builds: { kicker: 'الشغل', title: 'مشاريع مختارة', lede: 'اختيار من الشغل، مش الكل. كل واحد منهم مستودع عام تقدر تقراه وتنسخه وتناقشه.', cta: 'افتح الكتالوج الكامل لـ المستودعات' },
     stack: { kicker: 'الأدوات', title: 'بشتغل بيها وبتعلمها', lede: 'جزء منها بستخدمه يوميا، وجزء بتعمق فيه من خلال الشغل الحالي.' },
     method: { kicker: 'طريقة الشغل', title: 'إزاي بشتغل', lede: 'أربع قواعد بتحدد إيه اللي يتبني وإيه اللي يترمي.' },
     background: { kicker: 'الخلفية', title: 'جاي منين', lede: 'دخلت السوفتوير من الناحية التجارية: Performance Marketing وتحويل واستراتيجية حملات وقيادة رقمية في أسواق الشرق الأوسط وشمال أفريقيا.' },
@@ -395,7 +290,7 @@ LOCALES.ar = {
     { q: 'هو متاح للشغل؟', a: 'أيوه. متاح لشغل Freelance وFull-time وPart-time، في مصر والسعودية والإمارات ودول الخليج. للتواصل على mamdouhfces1997@gmail.com أو واتساب.' },
     { q: 'هو Software Engineer؟', a: 'لأ. خلفيته Marketing وBusiness وGrowth، وبيتعلم Product Architecture عن طريق البناء والتوثيق والاختبار والصيانة لسوفتوير حقيقي في العلن. والحكم التقني النهائي على شغله بيفضل عند الفريق الهندسي.' },
     { q: 'إيه هو PrePilot؟', a: 'PrePilot منتج Workflows تسويقية للوكالات والفريلانسرز وفرق التسويق اللي شغالة أصلا جوه ChatGPT أو Claude. بيوفر 526 Workflow وكالة منظمة، وبيدعم البريفات العربي والإنجليزي والمختلط. ممدوح شارك في تأسيسه وبيكتب اتجاه المنتج والـ Workflows.' },
-    { q: 'الكود موجود فين للمراجعة؟', a: 'كله على GitHub تحت github.com/imMamdouhaboammar، ومعاه كتالوج تفاعلي لـ 142 مستودع وكتالوج Markdown كامل مقسم لعشر فئات.' },
+    { q: 'الكود موجود فين للمراجعة؟', a: 'كله على GitHub تحت github.com/imMamdouhaboammar، ومعاه كتالوج تفاعلي لـ المستودعات وكتالوج Markdown كامل مقسم لعشر فئات.' },
   ],
   contactCards: [
     { icon: 'mail', label: 'الإيميل', value: 'mamdouhfces1997@gmail.com', href: 'mailto:mamdouhfces1997@gmail.com' },

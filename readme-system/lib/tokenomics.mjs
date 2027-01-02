@@ -1,10 +1,9 @@
+import pricing from '../model-pricing.json' with { type: 'json' };
+
 export const DEFAULT_TOKENOMICS_ASSUMPTIONS = Object.freeze({
   tokensPerChangedLine: 8,
   sessionMultiplier: 4,
-  models: Object.freeze({
-    'GPT-5.6 Sol': Object.freeze({ inputUsdPerMillion: 5, outputUsdPerMillion: 30 }),
-    'Claude Fable 5': Object.freeze({ inputUsdPerMillion: 10, outputUsdPerMillion: 50 }),
-  }),
+  models: Object.freeze(pricing.models),
 });
 
 function roundCurrency(value) {
@@ -12,7 +11,8 @@ function roundCurrency(value) {
 }
 
 function nonNegativeInteger(value) {
-  return Math.max(0, Math.round(Number(value) || 0));
+  if (!Number.isSafeInteger(value) || value < 0) throw new Error('Invalid nonnegative integer metric.');
+  return value;
 }
 
 export function mergeLineWindows(windows = []) {
@@ -45,11 +45,12 @@ export function estimatePushonomics({
   const modelCosts = {};
 
   for (const [name, rates] of Object.entries(models)) {
-    const inputCost = estimatedInputTokens / 1_000_000 * Number(rates.inputUsdPerMillion || 0);
-    const outputCost = estimatedOutputTokens / 1_000_000 * Number(rates.outputUsdPerMillion || 0);
+    if (![rates.inputUsdPerMillion,rates.outputUsdPerMillion].every(rate => Number.isFinite(rate) && rate >= 0)) throw new Error(`Invalid pricing for ${name}.`);
+    const inputCost = estimatedInputTokens / 1_000_000 * rates.inputUsdPerMillion;
+    const outputCost = estimatedOutputTokens / 1_000_000 * rates.outputUsdPerMillion;
     modelCosts[name] = {
-      inputUsdPerMillion: Number(rates.inputUsdPerMillion || 0),
-      outputUsdPerMillion: Number(rates.outputUsdPerMillion || 0),
+      inputUsdPerMillion: rates.inputUsdPerMillion,
+      outputUsdPerMillion: rates.outputUsdPerMillion,
       estimatedCostUsd: roundCurrency(inputCost + outputCost),
     };
   }
@@ -64,5 +65,7 @@ export function estimatePushonomics({
     tokensPerChangedLine: safeTokensPerLine,
     sessionMultiplier: safeSessionMultiplier,
     models: modelCosts,
+    pricingCheckedOn: pricing.checkedOn,
+    pricingBasis: pricing.basis,
   };
 }

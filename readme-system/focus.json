@@ -1,0 +1,192 @@
+[
+  {
+    "name": "Anti-Slop Engineering",
+    "slug": "anti-slop-engineering",
+    "url": "https://github.com/imMamdouhaboammar/anti-slop-engineering",
+    "en": "Engineering discipline and diff-review guardrails for AI coding agents.",
+    "ar": "ضوابط جودة ومراجعة لتغييرات الكود التي تعمل عليها أدوات الذكاء الاصطناعي.",
+    "group": "AI Security, Guards & Verification",
+    "category": "Agent Governance, Quality Gates & Anti-Slop",
+    "tags": []
+  },
+  {
+    "name": "Bug Killer",
+    "slug": "bug-killer",
+    "url": "https://github.com/imMamdouhaboammar/bug-killer",
+    "en": "Vulnerability discovery and bug investigation.",
+    "ar": "اكتشاف الثغرات والتحقيق في الأخطاء.",
+    "group": "AI Security, Guards & Verification",
+    "category": "Agent Governance, Quality Gates & Anti-Slop",
+    "tags": []
+  },
+  {
+    "name": "OpenReview",
+    "slug": "openreview",
+    "url": "https://github.com/imMamdouhaboammar/openreview",
+    "en": "Automated GitHub PR review with a configurable sandbox.",
+    "ar": "مراجعة طلبات الدمج على GitHub ببيئة معزولة قابلة للتهيئة.",
+    "group": "AI Security, Guards & Verification",
+    "category": "Agent Governance, Quality Gates & Anti-Slop",
+    "tags": []
+  },
+  {
+    "name": "Nope (formerly anti-ai-scam)",
+    "slug": "nope",
+    "url": "https://github.com/imMamdouhaboammar/nope",
+    "en": "Local macOS firewall for AI agents; flags risky actions for review.",
+    "ar": "جدار حماية محلي على macOS يراجع التصرفات الخطرة لوكلاء الذكاء الاصطناعي.",
+    "group": "AI Security, Guards & Verification",
+    "category": "Agent Governance, Quality Gates & Anti-Slop",
+    "tags": []
+  },
+  {
+    "name": "Plugin Autopilot",
+    "slug": "chatgpt-codex-plugin-autopilot",
+    "url": "https://github.com/imMamdouhaboammar/chatgpt-codex-plugin-autopilot",
+    "en": "Turns agentic repositories into validated ChatGPT and Codex plugins.",
+    "ar": "تحويل مستودعات الوكلاء إلى Plugins قابلة للتحقق لـ ChatGPT وCodex.",
+    "group": "Agent Infrastructure, Bridges & Tooling",
+    "category": "Autonomous Agent Runtimes & Swarm Orchestration",
+    "tags": []
+  },
+  {
+    "name": "Omni Skill",
+    "slug": "omni-skill",
+    "url": "https://github.com/imMamdouhaboammar/omni-skill",
+    "en": "Cross-host skill engineering and distribution.",
+    "ar": "تطوير Skills وتوزيعها على أكثر من بيئة.",
+    "group": "Agent Infrastructure, Bridges & Tooling",
+    "category": "Autonomous Agent Runtimes & Swarm Orchestration",
+    "tags": []
+  },
+  {
+    "name": "A2M",
+    "slug": "a2m",
+    "url": "https://github.com/imMamdouhaboammar/a2m",
+    "en": "Local MCP bridge between AI clients and development machines.",
+    "ar": "ربط أدوات الذكاء الاصطناعي ببيئة التطوير المحلية عبر MCP.",
+    "group": "Agent Infrastructure, Bridges & Tooling",
+    "category": "Autonomous Agent Runtimes & Swarm Orchestration",
+    "tags": []
+  },
+  {
+    "name": "Get Things Done",
+    "slug": "get-things-done",
+    "url": "https://github.com/imMamdouhaboammar/get-things-done",
+    "en": "Turns fuzzy requests into verifiable deliverables.",
+    "ar": "تحويل الطلبات غير الواضحة إلى مخرجات قابلة للتحقق.",
+    "group": "Agent Infrastructure, Bridges & Tooling",
+    "category": "Autonomous Agent Runtimes & Swarm Orchestration",
+    "tags": []
+  },
+  {
+    "name": "Flowrail",
+    "slug": "Flowrail",
+    "url": "https://github.com/imMamdouhaboammar/Flowrail",
+    "en": "Context discipline for AI-assisted development.",
+    "ar": "إدارة سياق العمل مع وكلاء الذكاء الاصطناعي.",
+    "group": "Agent Infrastructure, Bridges & Tooling",
+    "category": "Autonomous Agent Runtimes & Swarm Orchestration",
+    "tags": []
+  },
+  {
+    "name": "Distill Anything",
+    "slug": "distill-anything",
+    "url": "https://github.com/imMamdouhaboammar/distill-anything",
+    "en": "Extracts source-grounded, novelty-checked agent skills from repositories.",
+    "ar": "استخلاص مهارات من المستودعات مع التحقق من الدليل والجدة.",
+    "group": "Agent Infrastructure, Bridges & Tooling",
+    "category": "Autonomous Agent Runtimes & Swarm Orchestration",
+    "tags": []
+  },
+  {
+    "name": "Motion Graphics Skills",
+    "slug": "motion-graphics-skills",
+    "url": "https://github.com/imMamdouhaboammar/motion-graphics-skills",
+    "en": "Creative direction and code-based motion graphics with HyperFrames.",
+    "ar": "إخراج إبداعي وموشن جرافيك بالكود باستخدام HyperFrames.",
+    "group": "Creative, Motion & Visual Systems",
+    "category": "Creative UI Engines, Mascots & Design Systems",
+    "tags": []
+  },
+  {
+    "name": "LinkedIn Animated Infographics",
+    "slug": "linkedin-animated-infographics",
+    "url": "https://github.com/imMamdouhaboammar/linkedin-animated-infographics",
+    "en": "Deterministic looping infographic GIFs with Arabic and RTL support.",
+    "ar": "إنتاج إنفوجرافيك متحرك لـ LinkedIn مع دعم العربي.",
+    "group": "Creative, Motion & Visual Systems",
+    "category": "Creative UI Engines, Mascots & Design Systems",
+    "tags": []
+  },
+  {
+    "name": "Designly",
+    "slug": "designly",
+    "url": "https://github.com/imMamdouhaboammar/designly",
+    "en": "Art direction and AI image and video workflows.",
+    "ar": "إخراج فني ومسارات عمل للصور والفيديو باستخدام الذكاء الاصطناعي.",
+    "group": "Creative, Motion & Visual Systems",
+    "category": "Creative UI Engines, Mascots & Design Systems",
+    "tags": []
+  },
+  {
+    "name": "Fable · WhatsApp Agent",
+    "slug": "whatsapp-agent",
+    "url": "https://github.com/imMamdouhaboammar/whatsapp-agent",
+    "en": "Self-hosted WhatsApp copilot and CRM with per-chat automation and review.",
+    "ar": "مساعد واتساب وCRM على استضافتك مع اختيار الأتمتة أو المراجعة لكل محادثة.",
+    "group": "Marketing Systems, Agents & Conversational AI",
+    "category": "Social Content Ops, Video & Channel Automation",
+    "tags": []
+  },
+  {
+    "name": "FunnelScript",
+    "slug": "funnelscript",
+    "url": "https://github.com/funnelscript/funnelscript",
+    "en": "Declarative marketing simulation language, deterministic discrete-event runtime and operations-research solver.",
+    "ar": "لغة لمحاكاة التسويق قبل الإنفاق، مع تشغيل أحداث محدد السلوك وأدوات بحوث العمليات.",
+    "group": "Marketing Systems, Agents & Conversational AI",
+    "category": "Marketing Strategy, Growth Hacking & Skill Packs",
+    "tags": []
+  },
+  {
+    "name": "Marketing Council Pack",
+    "slug": "marketing-council-pack",
+    "url": "https://github.com/imMamdouhaboammar/marketing-council-pack",
+    "en": "Specialist marketing skills and evidence-aware strategy decisions.",
+    "ar": "مهارات متخصصة للتسويق ومراجعة القرارات بالأدلة.",
+    "group": "Marketing Systems, Agents & Conversational AI",
+    "category": "Marketing Strategy, Growth Hacking & Skill Packs",
+    "tags": []
+  },
+  {
+    "name": "Rafiq Bot",
+    "slug": "Rafiq-Bot",
+    "url": "https://github.com/imMamdouhaboammar/Rafiq-Bot",
+    "en": "Multimodal AI companion for Egyptian Arabic.",
+    "ar": "رفيق ذكاء اصطناعي متعدد الوسائط باللهجة المصرية.",
+    "group": "Marketing Systems, Agents & Conversational AI",
+    "category": "AI Companions, Consumer Apps & Experimental Labs",
+    "tags": []
+  },
+  {
+    "name": "Replica Square",
+    "slug": "replica-square",
+    "url": "https://github.com/imMamdouhaboammar/replica-square",
+    "en": "Reverse-engineering architecture and clean-room reconstruction research.",
+    "ar": "بحث في الهندسة العكسية وإعادة بناء المعمارية.",
+    "group": "Experimental & Engineering Builds",
+    "category": "Developer Tooling, Git Automation & Hardening",
+    "tags": []
+  },
+  {
+    "name": "Code in Nothing",
+    "slug": "code-in-nothing",
+    "url": "https://github.com/imMamdouhaboammar/code-in-nothing",
+    "en": "Bounded evolutionary program-synthesis research prototype.",
+    "ar": "نموذج بحثي لتوليد البرامج بالتطور الحسابي.",
+    "group": "Experimental & Engineering Builds",
+    "category": "Developer Tooling, Git Automation & Hardening",
+    "tags": []
+  }
+]

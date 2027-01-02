@@ -1,66 +1,30 @@
-<p align="center"><img src="https://raw.githubusercontent.com/imMamdouhaboammar/imMamdouhaboammar/main/998630e3-6b03-458f-a255-003cc4fcf38a.png" alt="Mamdouh Aboammar pixel art banner" width="100%"></p>
 <div align="center">
 
 # Mamdouh Aboammar
--- Chief of the Deterministic Tribe 
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=26&pause=1400&color=A371F7&center=true&vCenter=true&width=900&height=56&lines=product+architecture%2C+one+repo+at+a+time;business+%C3%97+product+%C3%97+AI+%C3%97+engineering;learning+software+by+building+in+public;%2F%2F+build+less.+understand+more." alt="Product architecture in training, business product AI and engineering, learning software by building in public">
+**Chief of the Deterministic Tribe** · **Product Architecture in training**
 
-<br>
+Marketing and business background. I build, document, test, and maintain software in public to get closer to better product decisions.
 
-<a href="https://wa.me/201092677269" title="WhatsApp"><img src="assets/profile/social/whatsapp.svg" width="30" height="30" alt="WhatsApp"></a>&nbsp;&nbsp;
-<a href="https://mamdouhaboammar.com/" title="Website"><img src="assets/profile/social/safari.svg" width="30" height="30" alt="Website"></a>&nbsp;&nbsp;
-<a href="https://www.instagram.com/boammarrr/" title="Instagram"><img src="assets/profile/social/instagram.svg" width="30" height="30" alt="Instagram"></a>&nbsp;&nbsp;
-<a href="mailto:mamdouhfces1997@gmail.com" title="Email"><img src="assets/profile/social/gmail.svg" width="30" height="30" alt="Email"></a>&nbsp;&nbsp;
-<a href="https://x.com/Bo_ammarrr" title="X"><img src="assets/profile/social/x.svg" width="30" height="30" alt="X"></a>&nbsp;&nbsp;
-<a href="https://www.facebook.com/mamdouhboammar" title="Facebook"><img src="assets/profile/social/facebook.svg" width="30" height="30" alt="Facebook"></a>&nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/mamdouh-aboammar/" title="LinkedIn"><img src="assets/profile/social/linkedin.svg" width="30" height="30" alt="LinkedIn"></a>
+I am not training to become a Software Engineer. I want to understand enough engineering to know what should be built, why it should exist, how it should behave, and what it costs to maintain.
 
-<br><br>
+**Founder of [PrePilot](https://app.prepilot-system-agency.space/)**, a product for agencies and marketing teams working with ChatGPT and Claude in Arabic, English, and mixed-language briefs.
 
-<a href="REPOSITORIES.md"><img src="https://img.shields.io/badge/Repository_Catalog-142_entries-059669?style=for-the-badge&logo=markdown&logoColor=white&labelColor=0D1117" alt="142 curated repository entries, including 140 owned repositories"></a>
-<a href="https://immamdouhaboammar.github.io/imMamdouhaboammar/"><img src="https://img.shields.io/badge/Portfolio-Live_Pages-4F46E5?style=for-the-badge&logo=githubpages&logoColor=white&labelColor=0D1117" alt="Live portfolio"></a>
-<a href="https://immamdouhaboammar.github.io/imMamdouhaboammar/portfolio/"><img src="https://img.shields.io/badge/Profile_Page-English-df9367?style=for-the-badge&labelColor=0D1117" alt="Portfolio page in English"></a>
-<a href="https://immamdouhaboammar.github.io/imMamdouhaboammar/portfolio/ar/"><img src="https://img.shields.io/badge/%D8%B5%D9%81%D8%AD%D8%A9_%D8%A7%D9%84%D8%A8%D8%B1%D9%88%D9%81%D8%A7%D9%8A%D9%84-%D8%B9%D8%B1%D8%A8%D9%8A-c6e86c?style=for-the-badge&labelColor=0D1117" alt="Portfolio page in Arabic"></a>
+[Portfolio · English](https://immamdouhaboammar.github.io/imMamdouhaboammar/portfolio/) · [الملف بالعربي](https://immamdouhaboammar.github.io/imMamdouhaboammar/portfolio/ar/) · [Repository catalog](REPOSITORIES.md) · [LinkedIn](https://www.linkedin.com/in/mamdouh-aboammar/) · [Email](mailto:mamdouhfces1997@gmail.com)
 
-<br><br>
+<!-- profile-hero:start -->
+**Start here:** [Nope (formerly anti-ai-scam)](https://github.com/imMamdouhaboammar/nope) · [Plugin Autopilot](https://github.com/imMamdouhaboammar/chatgpt-codex-plugin-autopilot) · [Motion Graphics Skills](https://github.com/imMamdouhaboammar/motion-graphics-skills) · [Fable · WhatsApp Agent](https://github.com/imMamdouhaboammar/whatsapp-agent)
 
-<img src="https://img.shields.io/badge/Product_Architect-in_training-A371F7?style=for-the-badge&labelColor=0D1117" alt="Product Architect in training">
-<img src="https://img.shields.io/badge/build-in_public-161B22?style=for-the-badge&labelColor=0D1117" alt="Build in public">
-<img src="https://img.shields.io/badge/no_slop-161B22?style=for-the-badge&labelColor=0D1117" alt="No slop">
-<img src="https://img.shields.io/badge/LGTM-Looks_Good_To_Marketing-161B22?style=for-the-badge&labelColor=0D1117" alt="LGTM means Looks Good To Marketing">
-<a href="https://app.prepilot-system-agency.space/"><img src="https://img.shields.io/badge/Author_of-PrePilot-DCA820?style=for-the-badge&labelColor=0D1117" alt="Author of PrePilot"></a>
+155 curated entries · 19 selected non-archived projects · 143 owned public repositories
 
-<br><br>
+<sub>Public snapshot: 2027-01-02T05:08:41.135Z</sub>
+<!-- profile-hero:end -->
 
-**Marketing and business background. Learning Product Architecture by building, documenting, testing, and maintaining real software in public.**
+<p><img src="998630e3-6b03-458f-a255-003cc4fcf38a.png" alt="Mamdouh Aboammar pixel art banner" width="720"></p>
 
-<sub>I work where product decisions, technical research, AI-assisted workflows, documentation, and engineering handoffs meet.</sub>
-
-<br><br>
-
-<img src="https://img.shields.io/badge/OPEN_TO-Freelance-A371F7?style=flat-square&labelColor=0D1117" alt="Open to freelance">
-<img src="https://img.shields.io/badge/OPEN_TO-Full--time-3FB950?style=flat-square&labelColor=0D1117" alt="Open to full-time">
-<img src="https://img.shields.io/badge/OPEN_TO-Part--time-58A6FF?style=flat-square&labelColor=0D1117" alt="Open to part-time">
-
-<br>
-
-<img src="https://img.shields.io/badge/OPPORTUNITIES-Egypt-161B22?style=flat-square&labelColor=0D1117" alt="Open to opportunities in Egypt">
-<img src="https://img.shields.io/badge/OPPORTUNITIES-Saudi_Arabia-161B22?style=flat-square&labelColor=0D1117" alt="Open to opportunities in Saudi Arabia">
-<img src="https://img.shields.io/badge/OPPORTUNITIES-UAE-161B22?style=flat-square&labelColor=0D1117" alt="Open to opportunities in the UAE">
-<img src="https://img.shields.io/badge/OPPORTUNITIES-GCC-161B22?style=flat-square&labelColor=0D1117" alt="Open to opportunities across the GCC">
-
-<br><br>
-
-**I'm not training to become a Software Engineer.**<br>
-I'm learning enough engineering to become much better at Product: what should be built, why it should exist, how it should behave, what it costs to maintain, and how to work with the people responsible for making it real.
+Open to freelance, full-time and part-time opportunities across Egypt, Saudi Arabia, the UAE and the GCC.
 
 </div>
-
-<br>
-
-
-<br>
 
 <div align="center">
 
@@ -75,13 +39,13 @@ I'm learning enough engineering to become much better at Product: what should be
 </div>
 
 <details>
-<summary><strong>Author of PrePilot</strong> · 526 marketing workflows for ChatGPT & Claude</summary>
+<summary><strong>Author of PrePilot</strong> · Marketing workflows for ChatGPT & Claude</summary>
 
 <br>
 
 I co-founded [PrePilot](https://app.prepilot-system-agency.space/) and continue to author its product and workflow direction: a marketing workflow product for agencies, freelancers, and marketing teams that already work inside ChatGPT or Claude
 
-PrePilot gives those tools **526 structured agency workflows** across strategy, paid media, SEO / AEO / GEO, content, ad copy, UGC scripts, landing pages, proposals, decks, reporting, and more
+PrePilot gives those tools **structured agency workflows** across strategy, paid media, SEO / AEO / GEO, content, ad copy, UGC scripts, landing pages, proposals, decks, reporting, and more
 
 It is built for **Arabic, English, and mixed-language briefs**. The point is not to replace judgment or turn marketing into one-click generation. It gives the model a clearer working structure, then keeps review, editing, and approval with the team
 
@@ -248,166 +212,72 @@ I'm most useful when a team needs someone who can move between commercial contex
 </details>
 
 <br>
-<div align="center">
-
-<img src="https://img.shields.io/badge/ACTIVE_FOCUS-current_work-DCA820?style=for-the-badge&labelColor=0D1117" alt="Active focus">
-<img src="https://img.shields.io/badge/13-repositories-161B22?style=for-the-badge&labelColor=0D1117" alt="13 active repositories">
-
-<br><br>
-
-## Active focus
-
-<sub>These are the repositories getting most of my attention right now. Selected, not exhaustive.</sub>
-
-</div>
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-#### [Get Fable](https://github.com/imMamdouhaboammar/get-fable)
-
-A coding-agent harness built around research, planning, TDD, verification, review, red-teaming, recovery, and persistent context.
-
-<img src="https://img.shields.io/badge/ACTIVE-0D1117?style=flat-square" alt="ACTIVE"> <img src="https://img.shields.io/badge/planning-0D1117?style=flat-square" alt="planning"> <img src="https://img.shields.io/badge/TDD-0D1117?style=flat-square" alt="TDD"> <img src="https://img.shields.io/badge/verification-0D1117?style=flat-square" alt="verification">
-
-</td>
-<td width="50%" valign="top">
-
-#### [Agent Kernel](https://github.com/imMamdouhaboammar/agent-kernel)
-
-Memory, governance, trust boundaries, and failure lessons for coding agents across multiple hosts.
-
-<img src="https://img.shields.io/badge/ACTIVE-0D1117?style=flat-square" alt="ACTIVE"> <img src="https://img.shields.io/badge/agent_memory-0D1117?style=flat-square" alt="agent_memory"> <img src="https://img.shields.io/badge/governance-0D1117?style=flat-square" alt="governance"> <img src="https://img.shields.io/badge/trust_boundaries-0D1117?style=flat-square" alt="trust_boundaries">
-
-</td>
-</tr>
-
-<tr>
-<td width="50%" valign="top">
-
-#### [Riqor](https://github.com/imMamdouhaboammar/riqor)
-
-Evidence gates and session continuity for AI coding agents. No evidence, no ship.
-
-<img src="https://img.shields.io/badge/ACTIVE-0D1117?style=flat-square" alt="ACTIVE"> <img src="https://img.shields.io/badge/evidence_gates-0D1117?style=flat-square" alt="evidence_gates"> <img src="https://img.shields.io/badge/session_continuity-0D1117?style=flat-square" alt="session_continuity"> <img src="https://img.shields.io/badge/verification-0D1117?style=flat-square" alt="verification">
-
-</td>
-<td width="50%" valign="top">
-
-#### [Delegate Team](https://github.com/imMamdouhaboammar/delegate-team)
-
-A CLI for routing bounded coding work across local agents with explicit task ownership and a reviewable shipping chain.
-
-<img src="https://img.shields.io/badge/ACTIVE-0D1117?style=flat-square" alt="ACTIVE"> <img src="https://img.shields.io/badge/multi-agent-0D1117?style=flat-square" alt="multi-agent"> <img src="https://img.shields.io/badge/task_routing-0D1117?style=flat-square" alt="task_routing"> <img src="https://img.shields.io/badge/CLI-0D1117?style=flat-square" alt="CLI">
-
-</td>
-</tr>
-
-<tr>
-<td width="50%" valign="top">
-
-#### [Dokion](https://github.com/imMamdouhaboammar/dokion)
-
-A repository-owned hardening playbook that turns security and quality work into explicit, verifiable steps with rollback paths.
-
-<img src="https://img.shields.io/badge/ACTIVE-0D1117?style=flat-square" alt="ACTIVE"> <img src="https://img.shields.io/badge/hardening-0D1117?style=flat-square" alt="hardening"> <img src="https://img.shields.io/badge/evidence-0D1117?style=flat-square" alt="evidence"> <img src="https://img.shields.io/badge/rollback-0D1117?style=flat-square" alt="rollback">
-
-</td>
-<td width="50%" valign="top">
-
-#### [Unslop Preflight](https://github.com/imMamdouhaboammar/unslop-preflight)
-
-Frontend quality gates that challenge generic UI decisions before an agent starts writing the implementation.
-
-<img src="https://img.shields.io/badge/ACTIVE-0D1117?style=flat-square" alt="ACTIVE"> <img src="https://img.shields.io/badge/frontend_QA-0D1117?style=flat-square" alt="frontend_QA"> <img src="https://img.shields.io/badge/design_gates-0D1117?style=flat-square" alt="design_gates"> <img src="https://img.shields.io/badge/preflight-0D1117?style=flat-square" alt="preflight">
-
-</td>
-</tr>
-
-<tr>
-<td width="50%" valign="top">
-
-#### [Rafiq Bot](https://github.com/imMamdouhaboammar/Rafiq-Bot)
-
-An open-source multimodal AI companion for Egyptian Arabic with persona synthesis, stateful behavior, tools, and multi-agent orchestration.
-
-<img src="https://img.shields.io/badge/ACTIVE-0D1117?style=flat-square" alt="ACTIVE"> <img src="https://img.shields.io/badge/Egyptian_Arabic-0D1117?style=flat-square" alt="Egyptian_Arabic"> <img src="https://img.shields.io/badge/multimodal_AI-0D1117?style=flat-square" alt="multimodal_AI"> <img src="https://img.shields.io/badge/persona_engine-0D1117?style=flat-square" alt="persona_engine">
-
-</td>
-<td width="50%" valign="top">
-
-#### [PyMC Marketing MCP](https://github.com/imMamdouhaboammar/pymc-marketing-mcp)
-
-Decision-safe Bayesian marketing science for agents: MMM, diagnostics, CLV, experimentation, budget allocation, provenance, and decision gates.
-
-<img src="https://img.shields.io/badge/ACTIVE-0D1117?style=flat-square" alt="ACTIVE"> <img src="https://img.shields.io/badge/Bayesian_MMM-0D1117?style=flat-square" alt="Bayesian_MMM"> <img src="https://img.shields.io/badge/MCP-0D1117?style=flat-square" alt="MCP"> <img src="https://img.shields.io/badge/decision_gates-0D1117?style=flat-square" alt="decision_gates">
-
-</td>
-</tr>
-
-<tr>
-<td width="50%" valign="top">
-
-#### [WhatsApp AI Supervisor](https://github.com/imMamdouhaboammar/whatsapp-ai-supervisor)
-
-A model-agnostic AI supervisor and deterministic permission engine for WhatsApp Cloud API.
-
-<img src="https://img.shields.io/badge/ACTIVE-0D1117?style=flat-square" alt="ACTIVE"> <img src="https://img.shields.io/badge/WhatsApp_API-0D1117?style=flat-square" alt="WhatsApp_API"> <img src="https://img.shields.io/badge/permission_engine-0D1117?style=flat-square" alt="permission_engine"> <img src="https://img.shields.io/badge/model_agnostic-0D1117?style=flat-square" alt="model_agnostic">
-
-</td>
-<td width="50%" valign="top">
-
-#### [Omni Skill](https://github.com/imMamdouhaboammar/omni-skill)
-
-A cross-host skill compiler for ChatGPT, Codex, Claude Code, and Antigravity, built to make one skill definition portable across runtimes.
-
-<img src="https://img.shields.io/badge/ACTIVE-0D1117?style=flat-square" alt="ACTIVE"> <img src="https://img.shields.io/badge/cross_host-0D1117?style=flat-square" alt="cross_host"> <img src="https://img.shields.io/badge/skill_compiler-0D1117?style=flat-square" alt="skill_compiler"> <img src="https://img.shields.io/badge/portable-0D1117?style=flat-square" alt="portable">
-
-</td>
-</tr>
-
-<tr>
-<td width="50%" valign="top">
-
-#### [Marketing Council Pack](https://github.com/imMamdouhaboammar/marketing-council-pack)
-
-A cross-agent marketing strategy pack with specialist skills, challenge gates, and evidence-aware decision workflows.
-
-<img src="https://img.shields.io/badge/ACTIVE-0D1117?style=flat-square" alt="ACTIVE"> <img src="https://img.shields.io/badge/strategy-0D1117?style=flat-square" alt="strategy"> <img src="https://img.shields.io/badge/agent_skills-0D1117?style=flat-square" alt="agent_skills"> <img src="https://img.shields.io/badge/evidence_gates-0D1117?style=flat-square" alt="evidence_gates">
-
-</td>
-<td width="50%" valign="top">
-
-#### [Designly](https://github.com/imMamdouhaboammar/designly)
-
-A commercial art-direction plugin with 21 focused skills, bounded specialist agents, AI image and video direction, and independent visual QA.
-
-<img src="https://img.shields.io/badge/ACTIVE-0D1117?style=flat-square" alt="ACTIVE"> <img src="https://img.shields.io/badge/art_direction-0D1117?style=flat-square" alt="art_direction"> <img src="https://img.shields.io/badge/AI_video-0D1117?style=flat-square" alt="AI_video"> <img src="https://img.shields.io/badge/visual_QA-0D1117?style=flat-square" alt="visual_QA">
-
-</td>
-</tr>
-
-<tr>
-<td width="50%" valign="top">
-
-#### [LinkedIn Animated Infographics](https://github.com/imMamdouhaboammar/linkedin-animated-infographics)
-
-A cross-host visual storytelling workflow for animated 1080×1350 infographics with motion craft, RTL support, and visual QA.
-
-<img src="https://img.shields.io/badge/ACTIVE-0D1117?style=flat-square" alt="ACTIVE"> <img src="https://img.shields.io/badge/visual_storytelling-0D1117?style=flat-square" alt="visual_storytelling"> <img src="https://img.shields.io/badge/motion-0D1117?style=flat-square" alt="motion"> <img src="https://img.shields.io/badge/RTL-0D1117?style=flat-square" alt="RTL">
-
-</td>
-<td width="50%" valign="top"></td>
-</tr>
-</table>
-
-<br>
+## Highlighted repositories
+
+<!-- profile-focus:start -->
+Selected projects, not a claim that all are under daily development. Stars, language, archive status and last push are GitHub metadata from the public snapshot.
+
+### AI Security, Guards & Verification
+
+| Repository | What it does | GitHub metadata |
+|---|---|---|
+| [Anti-Slop Engineering](https://github.com/imMamdouhaboammar/anti-slop-engineering) | Engineering discipline and diff-review guardrails for AI coding agents. | Not archived · Python · ★ 7 · 2026-12-28 |
+| [Bug Killer](https://github.com/imMamdouhaboammar/bug-killer) | Vulnerability discovery and bug investigation. | Not archived · Python · ★ 11 · 2026-12-28 |
+| [OpenReview](https://github.com/imMamdouhaboammar/openreview) | Automated GitHub PR review with a configurable sandbox. | Not archived · Rust · ★ 2 · 2026-11-06 |
+| [Nope (formerly anti-ai-scam)](https://github.com/imMamdouhaboammar/nope) | Local macOS firewall for AI agents; flags risky actions for review. | Not archived · Rust · ★ 0 · 2027-01-02 |
+
+### Agent Infrastructure, Bridges & Tooling
+
+| Repository | What it does | GitHub metadata |
+|---|---|---|
+| [Plugin Autopilot](https://github.com/imMamdouhaboammar/chatgpt-codex-plugin-autopilot) | Turns agentic repositories into validated ChatGPT and Codex plugins. | Not archived · Python · ★ 251 · 2026-12-12 |
+| [Omni Skill](https://github.com/imMamdouhaboammar/omni-skill) | Cross-host skill engineering and distribution. | Not archived · Python · ★ 7 · 2026-10-29 |
+| [A2M](https://github.com/imMamdouhaboammar/a2m) | Local MCP bridge between AI clients and development machines. | Not archived · Go · ★ 2 · 2026-12-23 |
+| [Get Things Done](https://github.com/imMamdouhaboammar/get-things-done) | Turns fuzzy requests into verifiable deliverables. | Not archived · Python · ★ 4 · 2026-10-29 |
+| [Flowrail](https://github.com/imMamdouhaboammar/Flowrail) | Context discipline for AI-assisted development. | Not archived · Rust · ★ 1 · 2026-12-20 |
+| [Distill Anything](https://github.com/imMamdouhaboammar/distill-anything) | Extracts source-grounded, novelty-checked agent skills from repositories. | Not archived · TypeScript · ★ 2 · 2026-12-18 |
+
+### Creative, Motion & Visual Systems
+
+| Repository | What it does | GitHub metadata |
+|---|---|---|
+| [Motion Graphics Skills](https://github.com/imMamdouhaboammar/motion-graphics-skills) | Creative direction and code-based motion graphics with HyperFrames. | Not archived · JavaScript · ★ 114 · 2026-12-29 |
+| [LinkedIn Animated Infographics](https://github.com/imMamdouhaboammar/linkedin-animated-infographics) | Deterministic looping infographic GIFs with Arabic and RTL support. | Not archived · Python · ★ 20 · 2026-12-07 |
+| [Designly](https://github.com/imMamdouhaboammar/designly) | Art direction and AI image and video workflows. | Not archived · HTML · ★ 10 · 2026-10-23 |
+
+### Marketing Systems, Agents & Conversational AI
+
+| Repository | What it does | GitHub metadata |
+|---|---|---|
+| [Fable · WhatsApp Agent](https://github.com/imMamdouhaboammar/whatsapp-agent) | Self-hosted WhatsApp copilot and CRM with per-chat automation and review. | Not archived · TypeScript · ★ 3 · 2027-01-02 |
+| [FunnelScript](https://github.com/funnelscript/funnelscript) | Declarative marketing simulation language, deterministic discrete-event runtime and operations-research solver. | Not archived · Python · ★ 1 · 2027-01-01 |
+| [Marketing Council Pack](https://github.com/imMamdouhaboammar/marketing-council-pack) | Specialist marketing skills and evidence-aware strategy decisions. | Not archived · Python · ★ 15 · 2026-09-04 |
+| [Rafiq Bot](https://github.com/imMamdouhaboammar/Rafiq-Bot) | Multimodal AI companion for Egyptian Arabic. | Not archived · TypeScript · ★ 1 · 2026-10-13 |
+
+### Experimental & Engineering Builds
+
+| Repository | What it does | GitHub metadata |
+|---|---|---|
+| [Replica Square](https://github.com/imMamdouhaboammar/replica-square) | Reverse-engineering architecture and clean-room reconstruction research. | Not archived · Rust · ★ 1 · 2026-11-06 |
+| [Code in Nothing](https://github.com/imMamdouhaboammar/code-in-nothing) | Bounded evolutionary program-synthesis research prototype. | Not archived · TeX · ★ 1 · 2026-11-06 |
+<!-- profile-focus:end -->
 
 <details>
 <summary><strong>More public systems</strong> · the rest of the work is still here</summary>
 
 <br>
+
+<p><strong>Earlier focus and related work</strong></p>
+
+- [Agent Kernel](https://github.com/imMamdouhaboammar/agent-kernel) · local agent memory and governance
+- [Dokion](https://github.com/imMamdouhaboammar/dokion) · archived hardening playbook
+- [Riqor](https://github.com/imMamdouhaboammar/riqor) · archived evidence gates
+- [Delegate Team](https://github.com/imMamdouhaboammar/delegate-team) · archived task routing
+- [Unslop Preflight](https://github.com/imMamdouhaboammar/unslop-preflight) · archived frontend quality gates
+- [PyMC Marketing MCP](https://github.com/funnelscript/pymc-marketing-mcp) · Bayesian marketing science
+- Get Fable and WhatsApp AI Supervisor · prior builds; public availability not verified
+
+
 
 <table>
 <tr>
@@ -455,7 +325,7 @@ Small animated 2.5D assets for developer docs and READMEs. Accessible by default
 <tr>
 <td width="50%" valign="top">
 
-#### [GSD Skillpack](https://github.com/imMamdouhaboammar/get-things-done-skillpack)
+#### [GSD Skillpack](https://github.com/imMamdouhaboammar/get-things-done)
 
 Autonomous execution & work modeling engine for AI agents. Converts fuzzy ideas into verifiable deliverables with phase planning, evidence gates, and parallel workstreams.
 
@@ -464,7 +334,7 @@ Autonomous execution & work modeling engine for AI agents. Converts fuzzy ideas 
 </td>
 <td width="50%" valign="top">
 
-#### [Antigravity Superpowers](https://github.com/imMamdouhaboammar/antigravity-superpowers)
+#### Antigravity Superpowers (public access unverified)
 
 100+ Autonomous Skills & Specialized Division agents for Google Antigravity and Gemini CLI, covering engineering, design, security, and marketing.
 
@@ -796,10 +666,10 @@ Founder of PrePilot around Arabic conversion work. Digital Director with a backg
   <table>
     <tr>
       <td align="center" width="50%"><strong>143</strong><br /><sub>Public repositories</sub></td>
-      <td align="center" width="50%"><strong>84</strong><br /><sub>Followers</sub></td>
+      <td align="center" width="50%"><strong>86</strong><br /><sub>Followers</sub></td>
     </tr>
   </table>
-  <p><sub>GitHub snapshot: 01 Jan 2027 UTC · Public counts only · Updated automatically</sub></p>
+  <p><sub>Activity snapshot: 01 Jan 2027 UTC (2027-01-01) · Public counts snapshot: 2027-01-02T05:08:41.135Z · Contribution metrics reflect token-visible history</sub></p>
 </div>
 <!-- profile-metrics:end -->
 
@@ -807,18 +677,10 @@ Founder of PrePilot around Arabic conversion work. Digital Director with a backg
 
 <br>
 
-<details>
-<summary><b>Pushonomics · what agent-assisted building costs me</b></summary>
-
-<br>
-
-I keep a tab on what agent-assisted building costs, because the bill is part of the engineering decision
-
 <!-- pushonomics:start -->
 <details open>
   <summary><strong>Pushonomics: Every line has a token tab</strong></summary>
   <br />
-  <p align="center"><img src="https://raw.githubusercontent.com/imMamdouhaboammar/imMamdouhaboammar/main/assets/profile/model-badges.svg" width="410" alt="GPT-5.6 Sol and Claude Fable 5" /></p>
   <p><sub>I keep a tab on what agent-assisted building costs, because the bill is part of the engineering decision.</sub></p>
   <table>
     <tr>
@@ -830,15 +692,14 @@ I keep a tab on what agent-assisted building costs, because the bill is part of 
   </table>
   <table>
     <tr>
-      <td width="50%" align="center"><strong>GPT-5.6 Sol / Ultra</strong><br />$5,875.03<br /><sub>$5.00/M input · $30.00/M output</sub></td>
-      <td width="50%" align="center"><strong>Claude Fable 5</strong><br />$10,444.50<br /><sub>$10.00/M input · $50.00/M output</sub></td>
+      <td align="center"><strong>GPT-5.6 Sol</strong><br />$5,875.03<br /><sub>$5.00/M input · $30.00/M output</sub></td>
+      <td align="center"><strong>Claude Fable 5</strong><br />$10,444.50<br /><sub>$10.00/M input · $50.00/M output</sub></td>
     </tr>
   </table>
-  <p align="center"><strong>Estimate model:</strong> 7,242 commits scanned · 379 merges excluded · 391,668,600 input + 130,556,200 output tokens · 8 tokens per changed line · 4x session factor · estimate, not an invoice</p>
+  <p align="center"><strong>Estimate model:</strong> 7,242 commits scanned · 379 merges excluded · 391,668,600 input + 130,556,200 output tokens · 8 tokens per changed line · 4x session factor · estimate, not an invoice; GitHub-indexed authored commits, not every push event</p>
+  <p align="center"><sub>Line scan: 2026-10-11T10:07:12.299Z · Rates reviewed: 2027-01-02 · Standard uncached API list-rate scenarios, excluding subscriptions, long-context premiums, caching, tools and taxes</sub></p>
 </details>
 <!-- pushonomics:end -->
-
-</details>
 
 <div align="center">
 

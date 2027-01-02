@@ -1,76 +1,72 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-
-import { collectContributionWindows, collectPublicProfileStats } from './lib/github.mjs';
-import { replaceManagedBlock } from './lib/markers.mjs';
+import { collectContributionWindows, collectPublicProfileStats, githubRequest } from './lib/github.mjs';
 import { collectPushedLineWindows } from './lib/push-lines.mjs';
-import { renderProfileMetricsBlock, renderPushonomicsBlock } from './lib/render.mjs';
 import { aggregateContributionWindows, calculateStreaks } from './lib/streaks.mjs';
-import { estimatePushonomics, mergeLineWindows } from './lib/tokenomics.mjs';
+import { mergeLineWindows } from './lib/tokenomics.mjs';
+import { buildCatalog, collectExternalRepositories, collectPublicRepositories, parseCatalog } from './lib/catalog.mjs';
+import { generateProfileFiles, validateSnapshot } from './lib/profile-docs.mjs';
 
-const token = process.env.PROFILE_METRICS_TOKEN;
-const username = process.env.PROFILE_USERNAME || 'imMamdouhaboammar';
-if (!token) throw new Error('PROFILE_METRICS_TOKEN is required to include token-visible private contributions.');
-
-const systemRoot = path.dirname(fileURLToPath(import.meta.url));
-const cachePath = path.resolve(process.env.PUSH_LINES_CACHE || path.join(systemRoot, 'generated/push-lines.json'));
-const readmePath = path.resolve(process.env.TARGET_README || 'README.md');
-const now = new Date();
-
-async function readLineCache() {
-  try {
-    return JSON.parse(await fs.readFile(cachePath, 'utf8'));
-  } catch (error) {
-    if (error.code === 'ENOENT') return { version: 1, years: {} };
-    throw error;
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const token=process.env.PROFILE_METRICS_TOKEN;
+const username=process.env.PROFILE_USERNAME || 'imMamdouhaboammar';
+const flags=new Set(process.argv.slice(2));
+for (const flag of flags) if (!['--public-only','--check','--dry-run'].includes(flag)) throw new Error(`Unknown option ${flag}.`);
+const check=flags.has('--check');
+const dryRun=flags.has('--dry-run');
+const publicOnly=flags.has('--public-only');
+if (!check && !publicOnly && !token) throw new Error('PROFILE_METRICS_TOKEN is required for token-visible contribution and pushed-line metrics. Use --public-only for public counts/catalog only.');
+const read=relative=>fs.readFile(path.join(root,relative),'utf8');
+const cachePath='readme-system/generated/push-lines.json';
+const snapshotPath='readme-system/generated/profile-snapshot.json';
+const snapshot=JSON.parse(await read(snapshotPath));
+validateSnapshot(snapshot);
+const focus=JSON.parse(await read('readme-system/focus.json'));
+const initialRows=parseCatalog(await read('assets/portfolio/repos-data.js'));
+let rows=initialRows;
+let cache;
+const existingCache=JSON.parse(await read(cachePath));
+const previousTotals=mergeLineWindows(Object.values(existingCache.years));
+for (const field of ['additions','deletions','commits','mergesExcluded']) {
+  if (previousTotals[field] !== snapshot.push[field]) throw new Error(`Published pushed-line totals differ from cache: ${field}.`);
+}
+if (existingCache.updatedAt !== snapshot.push.updatedAt) throw new Error('Published line snapshot date differs from cache.');
+const now=new Date();
+if (!check) {
+  // No token is sent to the public endpoints. Never collect or publish private repo records.
+  const publicStats=await collectPublicProfileStats({username});
+  const live=await collectPublicRepositories({username,publicRepos:publicStats.publicRepos});
+  const externalUrls=[...initialRows,...focus].map(row=>row.url).filter(url=>url.split('/')[3].toLowerCase()!==username.toLowerCase());
+  const external=await collectExternalRepositories(externalUrls);
+  rows=buildCatalog(initialRows,[...live,...external],focus);
+  snapshot.public={...publicStats,updatedAt:now.toISOString()};
+  if (!publicOnly) {
+    const owner=await githubRequest('/user',{token,logLabel:'profile token owner'});
+    if (owner.login?.toLowerCase()!==username.toLowerCase()) throw new Error('Token must belong to the profile owner.');
+    const windows=await collectContributionWindows({username,token,now});
+    const totals=aggregateContributionWindows(windows);
+    const streaks=calculateStreaks(totals.days,now);
+    const year=windows.find(window=>window.year===now.getUTCFullYear());
+    if (!year) throw new Error('Current contribution year is missing.');
+    // A failed scan must not relabel an old cache as freshly measured.
+    const lineCollection=await collectPushedLineWindows({username,token,now,cache:existingCache});
+    cache=lineCollection.cache;
+    snapshot.activity={commits:totals.commits,currentStreak:streaks.current,longestStreak:streaks.longest,yearContributions:year.calendarTotal,updatedAt:now.toISOString()};
+    const lines=mergeLineWindows(lineCollection.windows);
+    snapshot.push={additions:lines.additions,deletions:lines.deletions,commits:lines.commits,mergesExcluded:lines.mergesExcluded,updatedAt:now.toISOString()};
   }
 }
-
-const [windows, publicStats] = await Promise.all([
-  collectContributionWindows({ username, token, now }),
-  collectPublicProfileStats({ username, token }),
-]);
-const totals = aggregateContributionWindows(windows);
-const streaks = calculateStreaks(totals.days, now);
-const currentYear = windows.find((window) => window.year === now.getUTCFullYear());
-const updatedAt = now.toISOString().replace('.000Z', 'Z');
-const metricsBlock = renderProfileMetricsBlock({
-  commits: totals.commits,
-  currentStreak: streaks.current,
-  longestStreak: streaks.longest,
-  yearContributions: currentYear?.calendarTotal || 0,
-  ...publicStats,
-  updatedAt,
-});
-
-const existingCache = await readLineCache();
-let lineCollection;
-try {
-  lineCollection = await collectPushedLineWindows({ username, token, now, cache: existingCache });
-  await fs.mkdir(path.dirname(cachePath), { recursive: true });
-  await fs.writeFile(cachePath, `${JSON.stringify(lineCollection.cache, null, 2)}\n`);
-} catch (error) {
-  const cachedWindows = Object.values(existingCache?.years || {});
-  if (cachedWindows.length === 0) throw error;
-  console.warn(`Pushed line scan unavailable; using aggregate cache: ${error.message}`);
-  lineCollection = { windows: cachedWindows, cache: existingCache };
+const original={snapshot,rows,focus,username,readme:await read('README.md'),index:await read('index.html')};
+const outputs=generateProfileFiles(original);
+if (cache) outputs.set(cachePath,JSON.stringify(cache,null,2)+'\n');
+const changed=[];
+for (const [relative,content] of outputs) {
+  if (await read(relative)!==content) changed.push([relative,content]);
 }
-
-const lineTotals = mergeLineWindows(lineCollection.windows);
-const estimate = estimatePushonomics(lineTotals);
-const pushonomicsBlock = renderPushonomicsBlock({
-  ...estimate,
-  commitsScanned: lineTotals.commits,
-  mergesExcluded: lineTotals.mergesExcluded,
-  updatedAt,
-});
-
-const before = await fs.readFile(readmePath, 'utf8');
-const withMetrics = replaceManagedBlock(before, 'profile-metrics', metricsBlock);
-const after = replaceManagedBlock(withMetrics, 'pushonomics', pushonomicsBlock);
-if (before !== after) await fs.writeFile(readmePath, after);
-
-console.log(`Profile metrics ${before === after ? 'already current' : 'updated'}: ${totals.commits} commits, ${streaks.current}-day current streak, ${streaks.longest}-day longest streak.`);
-console.log(`Public profile snapshot: ${publicStats.publicRepos} public repositories, ${publicStats.followers} followers.`);
-console.log(`Pushonomics updated from ${lineTotals.commits} non-merge commits and ${lineTotals.changedLines} changed lines.`);
+if (check && changed.length) throw new Error(`Generated files are out of sync: ${changed.map(([name])=>name).join(', ')}`);
+if (!check && !dryRun) {
+  // All API calls, calculations, and marker validation have succeeded before writing any file.
+  for (const [relative,content] of changed) await fs.writeFile(path.join(root,relative),content);
+}
+console.log(JSON.stringify({mode:check?'check':publicOnly?'public-only':'full',dryRun,activity:snapshot.activity,public:snapshot.public,push:snapshot.push,catalog:JSON.parse(outputs.get(snapshotPath)).catalog,changed:changed.map(([relative])=>relative)},null,2));

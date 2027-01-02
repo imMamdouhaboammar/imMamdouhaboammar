@@ -21,7 +21,6 @@ function formatUsd(value) {
 }
 
 const PROJECT_BADGES = 'https://raw.githubusercontent.com/imMamdouhaboammar/imMamdouhaboammar/main/assets/profile/project-badges.svg';
-const MODEL_BADGES = 'https://raw.githubusercontent.com/imMamdouhaboammar/imMamdouhaboammar/main/assets/profile/model-badges.svg';
 
 export function renderProjectBlock({ project, bullets }) {
   const keywords = (project.keywords || []).map(escapeHtml).join(' · ');
@@ -56,7 +55,7 @@ ${bulletHtml}
 </details>`;
 }
 
-export function renderProfileMetricsBlock({ commits, currentStreak, longestStreak, yearContributions, publicRepos, followers, updatedAt }) {
+export function renderProfileMetricsBlock({ commits, currentStreak, longestStreak, yearContributions, publicRepos, followers, updatedAt, publicUpdatedAt = updatedAt }) {
   const snapshotDate = new Intl.DateTimeFormat('en-GB', {
     day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC',
   }).format(new Date(updatedAt));
@@ -75,7 +74,7 @@ export function renderProfileMetricsBlock({ commits, currentStreak, longestStrea
       <td align="center" width="50%"><strong>${formatNumber(followers)}</strong><br /><sub>Followers</sub></td>
     </tr>
   </table>
-  <p><sub>GitHub snapshot: ${escapeHtml(snapshotDate)} UTC · Public counts only · Updated automatically</sub></p>
+  <p><sub>Activity snapshot: ${escapeHtml(snapshotDate)} UTC (${escapeHtml(updatedAt)}) · Public counts snapshot: ${escapeHtml(publicUpdatedAt)} · Contribution metrics reflect token-visible history</sub></p>
 </div>`;
 }
 
@@ -91,9 +90,12 @@ export function renderPushonomicsBlock({
   models,
   commitsScanned,
   mergesExcluded,
+  updatedAt,
+  pricingCheckedOn,
+  pricingBasis,
 }) {
-  const sol = models['GPT-5.6 Sol'];
-  const fable = models['Claude Fable 5'];
+  const modelCells = Object.entries(models).map(([name, rate]) =>
+    `      <td align="center"><strong>${escapeHtml(name)}</strong><br />${formatUsd(rate.estimatedCostUsd)}<br /><sub>${formatUsd(rate.inputUsdPerMillion)}/M input · ${formatUsd(rate.outputUsdPerMillion)}/M output</sub></td>`).join('\n');
 
   const footnote = [
     `${formatNumber(commitsScanned)} commits scanned`,
@@ -101,13 +103,12 @@ export function renderPushonomicsBlock({
     `${formatNumber(estimatedInputTokens)} input + ${formatNumber(estimatedOutputTokens)} output tokens`,
     `${escapeHtml(String(tokensPerChangedLine))} tokens per changed line`,
     `${escapeHtml(String(sessionMultiplier))}x session factor`,
-    `estimate, not an invoice`,
+    `estimate, not an invoice; GitHub-indexed authored commits, not every push event`,
   ].join(' · ');
 
   return `<details open>
   <summary><strong>Pushonomics: Every line has a token tab</strong></summary>
   <br />
-  <p align="center"><img src="${MODEL_BADGES}" width="410" alt="GPT-5.6 Sol and Claude Fable 5" /></p>
   <p><sub>I keep a tab on what agent-assisted building costs, because the bill is part of the engineering decision.</sub></p>
   <table>
     <tr>
@@ -119,10 +120,10 @@ export function renderPushonomicsBlock({
   </table>
   <table>
     <tr>
-      <td width="50%" align="center"><strong>GPT-5.6 Sol / Ultra</strong><br />${formatUsd(sol?.estimatedCostUsd)}<br /><sub>${formatUsd(sol?.inputUsdPerMillion)}/M input · ${formatUsd(sol?.outputUsdPerMillion)}/M output</sub></td>
-      <td width="50%" align="center"><strong>Claude Fable 5</strong><br />${formatUsd(fable?.estimatedCostUsd)}<br /><sub>${formatUsd(fable?.inputUsdPerMillion)}/M input · ${formatUsd(fable?.outputUsdPerMillion)}/M output</sub></td>
+${modelCells}
     </tr>
   </table>
   <p align="center"><strong>Estimate model:</strong> ${footnote}</p>
+  <p align="center"><sub>Line scan: ${escapeHtml(updatedAt || 'not recorded')} · Rates reviewed: ${escapeHtml(pricingCheckedOn || 'not recorded')} · ${escapeHtml(pricingBasis || 'Illustrative API rates')}</sub></p>
 </details>`;
 }

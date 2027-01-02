@@ -1,6 +1,6 @@
 /**
  * MAMDOUH ABOAMMAR : PORTFOLIO ENGINE (Zero-Slop Architecture)
- * Renders 142 repositories with real-time filtering, search, modal story view, and copy actions.
+ * Renders curated repositories with real-time filtering, search, modal story view, and copy actions.
  */
 
 (function () {
@@ -139,9 +139,9 @@
   // Render Top Crown Jewels Showcase
   function renderFeaturedShowcase() {
     if (!featuredGrid) return;
-    const featured = allRepos.filter(r => r.isFeatured).slice(0, 6);
+    const featured = allRepos.filter(r => r.isFeatured && r.visibility === 'public').slice(0, 6);
     featuredGrid.innerHTML = featured.map(repo => {
-      const cloneCmd = `git clone ${repo.url}.git`;
+      const cloneCmd = repo.visibility === 'public' ? `git clone ${repo.url}.git` : 'Public URL unverified';
       return `
         <article class="featured-card">
           <div class="card-top-row">
@@ -154,7 +154,7 @@
             </div>
             <div class="card-badges">
               ${repo.language ? `<span class="pill lang">${escapeHtml(repo.language)}</span>` : ''}
-              <span class="pill ${repo.private ? 'private' : 'public'}">${repo.private ? 'Private Arch' : 'Public'}</span>
+              <span class="pill ${repo.visibility === 'public' ? 'public' : 'private'}">${repo.visibility === 'public' ? (repo.archived ? 'Archived' : 'Public') : 'Historical'}</span>
             </div>
           </div>
 
@@ -166,7 +166,7 @@
           </div>
 
           <div class="card-footer-actions">
-            <span class="pill fork">${repo.stars > 0 ? `${repo.stars} stars` : 'Production'}</span>
+            <span class="pill fork">${repo.visibility === 'public' ? `${repo.stars} stars` : 'Historical'}</span>
             <div class="action-btn-group">
               <button class="btn-icon-text" aria-label="Copy clone command for ${escapeHtml(repo.name)}" onclick="window.copyToClipboard('${cloneCmd}', 'clone command')">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -198,7 +198,7 @@
         All Repos <span class="count">${allRepos.length}</span>
       </button>
       <button class="cat-pill-btn ${currentCategory === 'FEATURED' ? 'active' : ''}" data-category="FEATURED">
-        Crown Jewels <span class="count">${allRepos.filter(r => r.isFeatured).length}</span>
+        Crown Jewels <span class="count">${allRepos.filter(r => r.isFeatured && r.visibility === 'public').length}</span>
       </button>
     `;
 
@@ -229,8 +229,8 @@
       if (currentCategory === 'FEATURED' && !repo.isFeatured) return false;
       if (currentCategory !== 'ALL' && currentCategory !== 'FEATURED' && repo.category !== currentCategory) return false;
 
-      if (currentVisibility === 'PUBLIC' && repo.private) return false;
-      if (currentVisibility === 'PRIVATE' && !repo.private) return false;
+      if (currentVisibility === 'PUBLIC' && repo.visibility !== 'public') return false;
+      if (currentVisibility === 'PRIVATE' && repo.visibility === 'public') return false;
       if (currentVisibility === 'FORK' && !repo.fork) return false;
 
       if (searchQuery.trim() !== '') {
@@ -253,10 +253,10 @@
       if (currentSort === 'FEATURED') {
         if (a.isFeatured && !b.isFeatured) return -1;
         if (!a.isFeatured && b.isFeatured) return 1;
-        return (b.stars || 0) - (a.stars || 0);
+        return (b.visibility==='public'?b.stars:0) - (a.visibility==='public'?a.stars:0);
       }
       if (currentSort === 'STARS') {
-        return (b.stars || 0) - (a.stars || 0);
+        return (b.visibility==='public'?b.stars:0) - (a.visibility==='public'?a.stars:0);
       }
       if (currentSort === 'UPDATED') {
         return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
@@ -298,7 +298,7 @@
     }
 
     reposGrid.innerHTML = filtered.map(repo => {
-      const cloneCmd = `git clone ${repo.url}.git`;
+      const cloneCmd = repo.visibility === 'public' ? `git clone ${repo.url}.git` : 'Public URL unverified';
       const isFeatured = repo.isFeatured;
       const cardId = `accordion-${escapeId(repo.name)}`;
 
@@ -306,7 +306,7 @@
         <article class="repo-card ${isFeatured ? 'featured-border' : ''}">
           <div class="repo-card-header">
             <div>
-              <a href="${repo.url}" target="_blank" rel="noopener noreferrer" class="repo-name-link">
+              <a ${repo.visibility === 'public' ? `href="${repo.url}" target="_blank" rel="noopener noreferrer"` : 'aria-disabled="true"'} class="repo-name-link">
                 ${isFeatured ? '<span class="pill-badge-flagship font-mono">[FLAGSHIP]</span> ' : ''}${escapeHtml(repo.name)}
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
               </a>
@@ -314,11 +314,11 @@
             </div>
             <div class="card-badges">
               ${repo.language ? `<span class="pill lang">${escapeHtml(repo.language)}</span>` : ''}
-              <span class="pill ${repo.private ? 'private' : 'public'}">${repo.private ? 'Private' : 'Public'}</span>
+              <span class="pill ${repo.visibility === 'public' ? 'public' : 'private'}">${repo.visibility === 'public' ? (repo.archived ? 'Archived' : 'Public') : 'Historical'}</span>
             </div>
           </div>
 
-          <p class="repo-desc">${escapeHtml(repo.description || 'Production system component.')}</p>
+          <p class="repo-desc">${escapeHtml(repo.description || 'No description supplied.')}</p>
 
           <div class="card-fact-box">
             <span class="fact-title font-mono">Vibe Fact</span>
@@ -343,9 +343,9 @@
           </div>
 
           <div class="repo-card-actions">
-            <span class="pill fork">${repo.stars > 0 ? `${repo.stars} stars` : 'Verified'}</span>
+            <span class="pill fork">${repo.visibility==='public' ? `${repo.stars} stars` : 'Historical'}</span>
             <div class="action-btn-group">
-              <button class="btn-icon-text" aria-label="Copy git clone command for ${escapeHtml(repo.name)}" onclick="window.copyToClipboard('${cloneCmd}', 'clone command')">
+              <button class="btn-icon-text" aria-label="Copy git clone command for ${escapeHtml(repo.name)}" ${repo.visibility==='public'?'':'disabled'} onclick="window.copyToClipboard('${cloneCmd}', 'clone command')">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 Clone
               </button>
@@ -409,13 +409,17 @@
     if (!repo || !repoModal) return;
 
     if (modalTitle) modalTitle.textContent = repo.name;
-    if (modalCategory) modalCategory.textContent = `${repo.category} · ${repo.language || 'Codebase'} · ${repo.private ? 'Private Architecture' : 'Public Open-Source'}`;
+    if (modalCategory) modalCategory.textContent = `${repo.category} · ${repo.language || 'Codebase'} · ${repo.visibility === 'public' ? (repo.archived ? 'Public · archived' : 'Verified public') : 'Historical · public access unverified'}`;
     if (modalDesc) modalDesc.textContent = repo.description || 'No description provided.';
     if (modalFact) modalFact.textContent = repo.funnyFact || 'N/A';
     if (modalWhy) modalWhy.textContent = repo.whyCrafted || 'N/A';
     if (modalSnippets) modalSnippets.textContent = repo.snippetsHistory || 'N/A';
-    if (modalCloneCmd) modalCloneCmd.textContent = `git clone ${repo.url}.git`;
-    if (modalGithubLink) modalGithubLink.href = repo.url;
+    if (modalCloneCmd) modalCloneCmd.textContent = repo.visibility === 'public' ? `git clone ${repo.url}.git` : 'Public URL unverified';
+    if (modalGithubLink) {
+      modalGithubLink.hidden = repo.visibility !== 'public';
+      if (repo.visibility === 'public') modalGithubLink.href = repo.url;
+      else modalGithubLink.removeAttribute('href');
+    }
 
     repoModal.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -557,7 +561,7 @@
     // Modal Copy Clone button
     if (modalCopyBtn) {
       modalCopyBtn.addEventListener('click', () => {
-        if (modalCloneCmd) {
+        if (modalCloneCmd && modalCloneCmd.textContent.trim().startsWith('git clone ')) {
           window.copyToClipboard(modalCloneCmd.textContent.trim(), 'clone command');
         }
       });

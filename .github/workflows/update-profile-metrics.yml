@@ -4,9 +4,12 @@ on:
   push:
     branches:
       - main
+      - audit/profile-metrics-20270102
     paths:
       - "readme-system/lib/**"
       - "readme-system/update-profile.mjs"
+      - "readme-system/focus.json"
+      - "readme-system/model-pricing.json"
       - ".github/workflows/update-profile-metrics.yml"
   schedule:
     - cron: "23 3 * * *"
@@ -26,12 +29,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      - name: Verify profile generator before refreshing
+        run: |
+          node --test readme-system/test/*.test.mjs
+          node readme-system/update-profile.mjs --check
 
       - name: Build activity and Pushonomics metrics
         env:
@@ -43,28 +51,21 @@ jobs:
             exit 1
           fi
           node readme-system/update-profile.mjs
+          node readme-system/update-profile.mjs --check
+          node portfolio/build.mjs
 
       - name: Commit changed profile data
         shell: bash
         run: |
-          if git diff --quiet -- README.md readme-system/generated/push-lines.json; then
+          if git diff --quiet -- README.md REPOSITORIES.md llms.txt llms-full.txt index.html assets/portfolio/repos-data.js portfolio/index.html portfolio/ar/index.html readme-system/generated/push-lines.json readme-system/generated/profile-snapshot.json; then
             echo "Profile metrics and Pushonomics are already current."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md readme-system/generated/push-lines.json
+          git add README.md REPOSITORIES.md llms.txt llms-full.txt index.html assets/portfolio/repos-data.js portfolio/index.html portfolio/ar/index.html readme-system/generated/push-lines.json readme-system/generated/profile-snapshot.json
           git commit -m "docs: refresh profile activity and pushonomics"
 
-          for attempt in 1 2 3; do
-            git fetch origin main
-            git rebase origin/main
-            if git push origin HEAD:main; then
-              exit 0
-            fi
-            sleep $((attempt * 3))
-          done
-
-          echo "::error::Could not publish profile metrics after three attempts."
-          exit 1
+          # Publishing on an obsolete base risks overwriting a concurrent editorial update.
+          git push origin "HEAD:${GITHUB_REF_NAME}"

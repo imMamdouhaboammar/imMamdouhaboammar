@@ -54,12 +54,7 @@ The GitHub profile should make it clear within a few seconds:
 
 The pinned projects should represent the system, not just random repositories.
 
-Current focus:
-
-- Riftbook: public field guide
-- unslop-preflight: frontend quality gate
-- agent-kernel: local memory and safety layer
-- delegate-team: task routing and agent workflow layer
+Current featured work is maintained in the [profile’s highlighted repositories](README.md#highlighted-repositories). The [curated catalog](REPOSITORIES.md) retains previous projects and records public/archive status. GitHub pin settings are separate from this curated list.
 
 ### 3. Make contributions visible and useful
 

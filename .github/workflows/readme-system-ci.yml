@@ -5,12 +5,24 @@ on:
     paths:
       - "readme-system/**"
       - ".github/workflows/readme-system-ci.yml"
+      - "README.md"
+      - "REPOSITORIES.md"
+      - "llms*.txt"
+      - "assets/portfolio/repos-data.js"
+      - "index.html"
+      - "portfolio/**"
   push:
     branches:
       - main
     paths:
       - "readme-system/**"
       - ".github/workflows/readme-system-ci.yml"
+      - "README.md"
+      - "REPOSITORIES.md"
+      - "llms*.txt"
+      - "assets/portfolio/repos-data.js"
+      - "index.html"
+      - "portfolio/**"
 
 permissions:
   contents: read
@@ -23,4 +35,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.4'
+      - run: bun install --frozen-lockfile
+      - run: bun test
       - run: node --test readme-system/test/*.test.mjs
+      - run: node readme-system/update-profile.mjs --check
+      - run: node readme-system/check-profile-links.mjs
+      - run: node portfolio/build.mjs && git diff --exit-code -- portfolio/index.html portfolio/ar/index.html
+      - run: bun x --no-install oxlint readme-system portfolio/content.mjs assets/portfolio/app.js

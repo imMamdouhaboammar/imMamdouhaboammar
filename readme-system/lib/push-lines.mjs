@@ -11,10 +11,6 @@ function toIso(date) {
   return new Date(date).toISOString();
 }
 
-function midpoint(from, to) {
-  return new Date((new Date(from).getTime() + new Date(to).getTime()) / 2);
-}
-
 function chunk(items, size) {
   const groups = [];
   for (let index = 0; index < items.length; index += size) {
@@ -44,31 +40,44 @@ function uniqueCommits(items) {
   return [...new Map(items.map((item) => [item.node_id || `${item.repository?.id || 'repo'}:${item.sha}`, item])).values()];
 }
 
-async function searchCommitsInRange({ username, token, from, to }) {
-  const first = await searchCommitPage({ username, token, from, to, page: 1 });
-  if (first.incomplete_results) {
-    throw new Error('GitHub commit search returned incomplete results.');
-  }
-
-  if (first.total_count > MAX_SEARCH_RESULTS) {
-    const split = midpoint(from, to);
-    if (split <= from || split >= to) {
-      throw new Error('Commit search range could not be split below the GitHub result limit.');
-    }
-    const left = await searchCommitsInRange({ username, token, from, to: new Date(split.getTime() - 1) });
-    const right = await searchCommitsInRange({ username, token, from: split, to });
+export async function searchCommitsInRange({ username, token, from, to, search = searchCommitPage }) {
+  // GitHub commit search is second-granular. Divide inclusive ranges without gaps or overlaps.
+  const firstSecond = Math.floor(from.getTime() / 1000);
+  const lastSecond = Math.floor(to.getTime() / 1000);
+  const range = { username, token, from: new Date(firstSecond * 1000), to: new Date(lastSecond * 1000) };
+  if (!Number.isSafeInteger(firstSecond) || !Number.isSafeInteger(lastSecond) || firstSecond > lastSecond) throw new Error('Invalid commit search dates.');
+  const first = await search({ ...range, page: 1 });
+  if (!Number.isSafeInteger(first.total_count) || first.total_count < 0 || !Array.isArray(first.items)) throw new Error('Invalid commit search response.');
+  if (first.incomplete_results || first.total_count > MAX_SEARCH_RESULTS) {
+    if (firstSecond === lastSecond) throw new Error('Commit search range cannot split further; refusing partial results.');
+    const split = Math.floor((firstSecond + lastSecond) / 2);
+    const left = await searchCommitsInRange({ ...range, to: new Date(split * 1000), search });
+    const right = await searchCommitsInRange({ ...range, from: new Date((split + 1) * 1000), search });
     return uniqueCommits([...left, ...right]);
   }
 
   const items = [...first.items];
   const pageCount = Math.ceil(first.total_count / SEARCH_PAGE_SIZE);
   for (let page = 2; page <= pageCount; page += 1) {
-    const result = await searchCommitPage({ username, token, from, to, page });
-    if (result.incomplete_results) throw new Error('GitHub commit search returned incomplete results.');
+    const result = await search({ ...range, page });
+    if (result.incomplete_results || result.total_count !== first.total_count || !Array.isArray(result.items)) throw new Error('GitHub commit search count changed or returned incomplete results.');
     items.push(...result.items);
   }
-
+  if (items.length !== first.total_count || items.some(item => !item.node_id || !item.sha)) throw new Error('GitHub commit search count or node IDs did not match.');
+  const locations = new Set(items.map(item=>`${item.repository?.id || 'repo'}:${item.sha}`));
+  if (locations.size !== items.length) throw new Error('GitHub commit search pagination repeated a repository commit.');
   return uniqueCommits(items);
+}
+
+export function validateCommitStats(commits, nodes) {
+  if (!Array.isArray(nodes) || nodes.length !== commits.length) throw new Error('GitHub commit stats count mismatch.');
+  return nodes.map((node,index) => {
+    if (!node || node.oid !== commits[index].sha) throw new Error('GitHub commit stats identity mismatch.');
+    for (const [field,value] of [['additions',node.additions],['deletions',node.deletions],['parent count',node.parents?.totalCount]]) {
+      if (!Number.isSafeInteger(value) || value < 0) throw new Error(`Invalid commit stats ${field}.`);
+    }
+    return node;
+  });
 }
 
 const COMMIT_STATS_QUERY = `
@@ -97,12 +106,9 @@ async function collectCommitStats({ commits, token }) {
       logLabel: 'commit stats batch',
     });
     if (payload.errors?.length) {
-      throw new Error(`GitHub commit stats query failed: ${payload.errors[0].message}`);
+      throw new Error(`GitHub commit stats query failed; refusing incomplete statistics.`);
     }
-    if (!Array.isArray(payload.data?.nodes) || payload.data.nodes.some((node) => !node)) {
-      throw new Error('GitHub commit stats query returned incomplete nodes.');
-    }
-    stats.push(...payload.data.nodes);
+    stats.push(...validateCommitStats(group, payload.data?.nodes));
   }
   return stats;
 }
@@ -120,12 +126,12 @@ async function scanYear({ username, token, year, now }) {
   let mergesExcluded = 0;
 
   for (const detail of details) {
-    if (Number(detail.parents?.totalCount || 0) > 1) {
+    if (detail.parents.totalCount > 1) {
       mergesExcluded += 1;
       continue;
     }
-    additions += Number(detail.additions || 0);
-    deletions += Number(detail.deletions || 0);
+    additions += detail.additions;
+    deletions += detail.deletions;
     countedCommits += 1;
   }
 
@@ -151,11 +157,12 @@ export async function collectPushedLineWindows({
   const user = await githubRequest(`/users/${username}`, { token, logLabel: 'profile lookup' });
   const firstYear = new Date(user.created_at).getUTCFullYear();
   const lastYear = now.getUTCFullYear();
+  if (!Number.isInteger(firstYear) || firstYear > lastYear) throw new Error('Invalid GitHub account creation date.');
   const windows = [];
 
   for (let year = firstYear; year <= lastYear; year += 1) {
     const cached = cache?.years?.[String(year)];
-    if (year < lastYear && cached?.complete) {
+    if (cache.version === 2 && cache.username === username && year < lastYear && cached?.complete && cached.year === year && [cached.additions,cached.deletions,cached.commits,cached.mergesExcluded].every(value=>Number.isSafeInteger(value) && value >= 0)) {
       windows.push({ ...cached, year });
       continue;
     }
@@ -165,7 +172,8 @@ export async function collectPushedLineWindows({
   return {
     windows,
     cache: {
-      version: 1,
+      version: 2,
+      username,
       updatedAt: now.toISOString(),
       years: Object.fromEntries(windows.map((window) => [String(window.year), window])),
     },

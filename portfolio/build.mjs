@@ -528,6 +528,6 @@ const targets = [
 for (const { locale, out } of targets) {
   mkdirSync(dirname(out), { recursive: true });
   const html = page(locale);
-  writeFileSync(out, html, 'utf8');
+  writeFileSync(out, html.replace(/[ \t]+$/gm, ''), 'utf8');
   console.log(`built ${locale.code.padEnd(2)} -> ${out.replace(here, 'portfolio')} (${(html.length / 1024).toFixed(1)} kB)`);
 }
