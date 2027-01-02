@@ -29,11 +29,16 @@ async function waitForSearchSlot() {
 async function searchCommitPage({ username, token, from, to, page }) {
   await waitForSearchSlot();
   const query = `author:${username} committer-date:${toIso(from)}..${toIso(to)}`;
-  return githubRequest(`/search/commits?q=${encodeURIComponent(query)}&sort=committer-date&order=asc&per_page=${SEARCH_PAGE_SIZE}&page=${page}`, {
+  const result = await githubRequest(`/search/commits?q=${encodeURIComponent(query)}&sort=committer-date&order=asc&per_page=${SEARCH_PAGE_SIZE}&page=${page}`, {
     token,
     accept: 'application/vnd.github+json',
     logLabel: 'commit search',
   });
+  if (!Array.isArray(result.items) || (result.incomplete_results===false && result.items.some(item=>{
+    const date=Date.parse(item.commit?.committer?.date);
+    return !Number.isFinite(date) || date < from.getTime() || date > to.getTime();
+  }))) throw new Error('Commit search response contains a missing or out-of-range committer date.');
+  return result;
 }
 
 function uniqueCommits(items) {
@@ -53,18 +58,26 @@ export async function searchCommitsInRange({ username, token, from, to, search =
     const split = Math.floor((firstSecond + lastSecond) / 2);
     const left = await searchCommitsInRange({ ...range, to: new Date(split * 1000), search });
     const right = await searchCommitsInRange({ ...range, from: new Date((split + 1) * 1000), search });
-    return uniqueCommits([...left, ...right]);
+    const leftIds = new Set(left.map(item=>item.node_id));
+    if (right.some(item=>leftIds.has(item.node_id))) throw new Error('Commit search returned overlapping commits across disjoint date ranges.');
+    return [...left, ...right];
   };
-  // Multi-page GitHub search may reorder equal timestamps or change total_count while indexing.
-  // Prefer single-page date shards. Only a one-second shard may require validated pagination.
-  if (first.incomplete_results || first.total_count > MAX_SEARCH_RESULTS
-    || (first.total_count > SEARCH_PAGE_SIZE && firstSecond < lastSecond)) return divide();
+  // Stable pagination is faster than splitting every 100-result range. If the
+  // index changes between pages, discard that range entirely and subdivide.
+  if (first.incomplete_results!==false || first.total_count > MAX_SEARCH_RESULTS) return divide();
+  if (first.items.length !== Math.min(SEARCH_PAGE_SIZE,first.total_count)) {
+    if (firstSecond < lastSecond) return divide();
+    throw new Error('GitHub commit search count did not match first page.');
+  }
 
   const items = [...first.items];
   const pageCount = Math.ceil(first.total_count / SEARCH_PAGE_SIZE);
   for (let page = 2; page <= pageCount; page += 1) {
     const result = await search({ ...range, page });
-    if (result.incomplete_results || result.total_count !== first.total_count || !Array.isArray(result.items)) throw new Error('GitHub commit search count changed or returned incomplete results.');
+    if (result.incomplete_results!==false || result.total_count !== first.total_count || !Array.isArray(result.items)
+      || result.items.length !== Math.min(SEARCH_PAGE_SIZE, first.total_count - (page - 1) * SEARCH_PAGE_SIZE)) {
+      return divide();
+    }
     items.push(...result.items);
   }
   if (items.length !== first.total_count) {
@@ -73,7 +86,7 @@ export async function searchCommitsInRange({ username, token, from, to, search =
   }
   if (items.some(item=>!item.node_id || !item.sha)) throw new Error('GitHub commit search node IDs did not match.');
   const locations = new Set(items.map(item=>`${item.repository?.id || 'repo'}:${item.sha}`));
-  if (locations.size !== items.length) throw new Error('GitHub commit search pagination repeated a repository commit.');
+  if (locations.size !== items.length) return divide();
   return uniqueCommits(items);
 }
 

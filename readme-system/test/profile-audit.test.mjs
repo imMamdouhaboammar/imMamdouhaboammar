@@ -67,15 +67,37 @@ test('GitHub API backs off only for confirmed rate limits and never retries ordi
   await assert.rejects(githubRequest('/search/commits',{logLabel:'test search',fetcher:async()=>new Response(JSON.stringify({message:'Forbidden'}),{status:403}),sleep:async()=>assert.fail('Unexpected retry')}),/HTTP 403/);
 });
 
-test('wide search shards avoid unstable pagination even below the 1000-result API cap',async()=>{
+test('stable pagination below the API cap uses two requests instead of recursively splitting',async()=>{
+  const calls=[];
+  const stable=async({page})=>{
+    calls.push(page);
+    const indices=page===1?Array.from({length:100},(_,i)=>i):[100];
+    return {total_count:101,incomplete_results:false,items:indices.map(i=>({node_id:'n'+i,sha:'s'+i,repository:{id:1}}))};
+  };
+  const rows=await searchCommitsInRange({from:new Date('2027-01-01T00:00:00Z'),to:new Date('2027-01-01T00:00:01Z'),search:stable});
+  assert.equal(rows.length,101);
+  assert.deepEqual(calls,[1,2]);
+});
+
+test('pagination drift splits the range and discards every partial wide page',async()=>{
   const calls=[];
   const search=async({from,to,page})=>{
     calls.push({from:from.getUTCSeconds(),to:to.getUTCSeconds(),page});
-    if(from.getTime()!==to.getTime()) return {total_count:101,incomplete_results:false,items:Array.from({length:100},(_,i)=>({node_id:'wide'+i,sha:'wide'+i}))};
+    if(from.getTime()!==to.getTime()) return {total_count:page===1?101:102,incomplete_results:false,items:Array.from({length:100},(_,i)=>({node_id:'wide'+i,sha:'wide'+i}))};
     const start=from.getUTCSeconds();
     return {total_count:1,incomplete_results:false,items:[{node_id:'s'+start,sha:'s'+start}]};
   };
   const rows=await searchCommitsInRange({from:new Date('2027-01-01T00:00:00Z'),to:new Date('2027-01-01T00:00:01Z'),search});
-  assert.equal(rows.length,2);
-  assert.ok(calls.every(call=>call.page===1));
+  assert.deepEqual(rows.map(row=>row.node_id),['s0','s1']);
+  assert.deepEqual(calls.map(c=>c.page),[1,2,1,1]);
+});
+
+test('duplicate repository commit across pages splits instead of reporting a partial total',async()=>{
+  const search=async({from,to,page})=>{
+    if(from.getTime()!==to.getTime()) return {total_count:101,incomplete_results:false,items:(page===1?Array.from({length:100},(_,i)=>i):[0]).map(i=>({node_id:'wide'+i,sha:'wide'+i,repository:{id:1}}))};
+    const start=from.getUTCSeconds();
+    return {total_count:1,incomplete_results:false,items:[{node_id:'s'+start,sha:'s'+start}]};
+  };
+  const rows=await searchCommitsInRange({from:new Date('2027-01-01T00:00:00Z'),to:new Date('2027-01-01T00:00:01Z'),search});
+  assert.deepEqual(rows.map(row=>row.node_id),['s0','s1']);
 });
